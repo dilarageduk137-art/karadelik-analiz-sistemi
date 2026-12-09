@@ -1,1 +1,29 @@
-data/karadelikler.csv
+isim,kutle_gunes,uzaklik_isik_yili,galaksi
+A0620-00,6.6,3300,Samanyolu
+Gaia BH1,9.62,1560,Samanyolu
+Cygnus X-1,21.2,7200,Samanyolu
+GRO J1655-40,6.3,11000,Samanyolu
+GRS 1915+105,12.4,36000,Samanyolu
+V404 Cygni,9.0,7800,Samanyolu
+Gaia BH3,32.7,1926,Samanyolu
+M33 X-7,15.65,3000000,Üçgen Galaksisi
+LMC X-1,10.91,163000,Büyük Macellan Bulutu
+M82 X-1,415,12000000,M82
+Omega Centauri IMBH,8200,15800,Samanyolu
+HLX-1,20000,290000000,ESO 243-49
+Sagittarius A*,4154000,26670,Samanyolu
+Centaurus A*,55000000,12000000,Centaurus A
+M31*,140000000,2537000,Andromeda
+NGC 4258*,39000000,23700000,M106
+M87*,6500000000,53490000,M87
+Cygnus A*,2500000000,600000000,Cygnus A
+NGC 4889*,21000000000,308000000,NGC 4889
+Holmberg 15A*,40000000000,700000000,Holmberg 15A
+TON 618,40700000000,10370000000,Canes Venatici
+,15.0,5000,Samanyolu
+Test-Negatif,-25,4000,Samanyolu
+Test-Metin,yedi,3200,Samanyolu
+NGC 1600*,17000000000000,200000000,NGC 1600
+GX 339-4,5.8
+Cygnus X-1,21.2,7200,Samanyolu
+Test-Bos-Uzaklik,12.0,,Samanyolu

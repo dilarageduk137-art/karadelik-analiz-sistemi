@@ -1,0 +1,2 @@
+# Harici paket gerekmez
+# Bu proje yalnızca Python 3.10+ standart kütüphanelerini (csv, os, sqlite3, math) kullanmaktadır.

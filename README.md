@@ -29,6 +29,7 @@ CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Örnek
 
 ## Menü
 
+~~~text
 1. Karadelikleri listele
 2. Selection Sort ile sırala
 3. Ad/galaksi ara veya türe göre filtrele
@@ -38,6 +39,7 @@ CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Örnek
 7. k-NN doğruluk testi
 8. Metin raporu dışa aktar
 0. Çıkış
+~~~
 
 Yeni kayıtlar `karadelikler.db` dosyasına yazılır. Rapor `data/analiz_raporu.txt` konumuna kaydedilir. Bu iki dosya uygulama tarafından üretilir ve Git'e eklenmemelidir.
 

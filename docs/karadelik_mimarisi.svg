@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="920" viewBox="0 0 1800 920" role="img" aria-labelledby="title desc">
+  <title id="title">Karadelik Analiz Sistemi mimarisi</title>
+  <desc id="desc">Kullanıcı main.py üzerinden konsol arayüzüne ulaşır. Arayüz veri, Karadelik, SQLite ve k-NN modüllerini kullanır.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#52718f"/></marker>
+    <style>
+      .bg{fill:#f5f8fc}.box{fill:#fff;stroke:#8da7c3;stroke-width:3;rx:18}.hero{fill:#142b49;stroke:#142b49}.data{fill:#fff7e5;stroke:#daa943}
+      .title{font:700 38px Arial,sans-serif;fill:#142b49}.head{font:700 27px Arial,sans-serif;fill:#142b49}.heroText{font:700 27px Arial,sans-serif;fill:#fff}
+      .small{font:20px Arial,sans-serif;fill:#40566f}.line{fill:none;stroke:#52718f;stroke-width:4;marker-end:url(#arrow)}.dashed{stroke-dasharray:11 9}
+    </style>
+  </defs>
+  <rect class="bg" width="1800" height="920" rx="28"/>
+  <text class="title" x="900" y="65" text-anchor="middle">Karadelik Analiz Sistemi - Bileşen Akışı</text>
+  <rect class="box" x="690" y="115" width="420" height="90"/><text class="head" x="900" y="171" text-anchor="middle">Kullanıcı</text>
+  <path class="line" d="M900 205 L900 250"/>
+  <rect class="hero" x="690" y="255" width="420" height="100" rx="18"/><text class="heroText" x="900" y="315" text-anchor="middle">main.py</text>
+  <path class="line" d="M900 355 L900 400"/>
+  <rect class="hero" x="630" y="405" width="540" height="115" rx="18"/>
+  <text class="heroText" x="900" y="455" text-anchor="middle">src/arayuz.py</text>
+  <text x="900" y="490" text-anchor="middle" style="font:18px Arial,sans-serif;fill:#dce8f4">menü, girdiler ve sonuçların sunumu</text>
+  <path class="line" d="M900 520 L900 565 L225 565 L225 610"/><path class="line" d="M900 565 L675 565 L675 610"/>
+  <path class="line" d="M900 565 L1125 565 L1125 610"/><path class="line" d="M900 565 L1575 565 L1575 610"/>
+  <rect class="box" x="45" y="615" width="360" height="150"/><text class="head" x="225" y="665" text-anchor="middle">karadelik.py</text>
+  <text class="small" x="225" y="705" text-anchor="middle">doğrulama, tür ve</text><text class="small" x="225" y="735" text-anchor="middle">olay ufku hesabı</text>
+  <rect class="box" x="495" y="615" width="360" height="150"/><text class="head" x="675" y="665" text-anchor="middle">veri_islemleri.py</text>
+  <text class="small" x="675" y="705" text-anchor="middle">CSV, sıralama, arama</text><text class="small" x="675" y="735" text-anchor="middle">ve istatistik</text>
+  <rect class="box" x="945" y="615" width="360" height="150"/><text class="head" x="1125" y="665" text-anchor="middle">veritabani.py</text>
+  <text class="small" x="1125" y="705" text-anchor="middle">SQLite kayıtları</text><text class="small" x="1125" y="735" text-anchor="middle">ekleme ve okuma</text>
+  <rect class="box" x="1395" y="615" width="360" height="150"/><text class="head" x="1575" y="665" text-anchor="middle">yapay_zeka.py</text>
+  <text class="small" x="1575" y="705" text-anchor="middle">k-NN tahmini ve</text><text class="small" x="1575" y="735" text-anchor="middle">doğruluk ölçümü</text>
+  <path class="line dashed" d="M675 765 L675 820"/><rect class="data" x="470" y="825" width="410" height="65" rx="14"/>
+  <text class="head" x="675" y="867" text-anchor="middle" style="font-size:23px">data/karadelikler.csv</text>
+  <path class="line dashed" d="M1125 765 L1125 820"/><rect class="data" x="920" y="825" width="410" height="65" rx="14"/>
+  <text class="head" x="1125" y="867" text-anchor="middle" style="font-size:23px">karadelikler.db</text>
+</svg>

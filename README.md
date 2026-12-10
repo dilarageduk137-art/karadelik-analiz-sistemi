@@ -40,3 +40,10 @@ CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Örnek
 0. Çıkış
 
 Yeni kayıtlar `karadelikler.db` dosyasına yazılır. Rapor `data/analiz_raporu.txt` konumuna kaydedilir. Bu iki dosya uygulama tarafından üretilir ve Git'e eklenmemelidir.
+
+## Belgeler
+
+- [Mimari açıklaması](docs/MIMARI.md)
+- [Mimari diyagramı (SVG)](docs/karadelik_mimarisi.svg)
+- [Proje raporu (PDF)](docs/karadelik_analiz_sistemi_raporu.pdf)
+- [Raporun düzenlenebilir HTML kaynağı](docs/karadelik_analiz_sistemi_raporu.html)

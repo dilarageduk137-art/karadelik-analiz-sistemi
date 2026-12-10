@@ -3,6 +3,9 @@
 CEKIM_SABITI = 6.674e-11       # Evrensel çekim sabiti G (m³ / kg·s²)
 ISIK_HIZI = 299_792_458        # Işık hızı c (m/s)
 GUNES_KUTLESI = 1.989e30       # Bir Güneş kütlesi (kg)
+YILDIZSAL_UST_SINIR = 100.0
+ORTA_KUTLELI_UST_SINIR = 100_000.0
+TURLER = ("Yıldızsal", "Orta Kütleli", "Süper Kütleli")
 
 
 class Karadelik:
@@ -16,6 +19,14 @@ class Karadelik:
         self.kutle_kg = kutle_gunes * GUNES_KUTLESI
         # Olay ufku sıralama ve filtrelemede tekrar hesaplanmasın diye bir kez saklanır
         self.olay_ufku_km = self.olay_ufku_hesapla()
+
+    def tur_belirle(self):
+        """Güneş kütlesine göre karadeliğin türünü belirler."""
+        if self.kutle_gunes < YILDIZSAL_UST_SINIR:
+            return TURLER[0]
+        if self.kutle_gunes < ORTA_KUTLELI_UST_SINIR:
+            return TURLER[1]
+        return TURLER[2]
 
     def olay_ufku_hesapla(self):
         """Schwarzschild olay ufku yarıçapını kilometre cinsinden hesaplar."""

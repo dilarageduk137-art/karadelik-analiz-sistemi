@@ -1,5 +1,36 @@
-
+# Python önbelleği ve derlenmiş dosyalar
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Yerel sanal ortamlar
+.venv/
+venv/
+env/
+
+# Editör ve işletim sistemi dosyaları
 .vscode/
-data/analiz_raporu.txt
+.idea/
+.DS_Store
+Thumbs.db
+
+# Uygulamanın oluşturduğu SQLite veritabanı ve yan dosyaları
+/karadelikler.db
+/karadelikler.db-journal
+/karadelikler.db-wal
+/karadelikler.db-shm
+/data/karadelikler.db
+/data/karadelikler.db-journal
+/data/karadelikler.db-wal
+/data/karadelikler.db-shm
+
+# Uygulamanın oluşturduğu rapor
+/data/analiz_raporu.txt
+
+# Test çıktıları
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Yerel gizli ayarlar
+.env

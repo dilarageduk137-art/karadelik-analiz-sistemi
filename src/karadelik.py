@@ -1,4 +1,6 @@
-"""Karadelik sınıfı ve Schwarzschild olay ufku (Rs = 2GM / c²) hesaplamaları."""
+"""Karadelik sınıfı, kütle türü ve Schwarzschild olay ufku hesaplamaları."""
+
+import math
 
 CEKIM_SABITI = 6.674e-11       # Evrensel çekim sabiti G (m³ / kg·s²)
 ISIK_HIZI = 299_792_458        # Işık hızı c (m/s)
@@ -6,17 +8,43 @@ GUNES_KUTLESI = 1.989e30       # Bir Güneş kütlesi (kg)
 YILDIZSAL_UST_SINIR = 100.0
 ORTA_KUTLELI_UST_SINIR = 100_000.0
 TURLER = ("Yıldızsal", "Orta Kütleli", "Süper Kütleli")
+MAKSIMUM_KUTLE_GUNES = 1_000_000_000_000.0
+
+
+def _pozitif_sayi(deger, alan_adi):
+    """Sonlu ve pozitif bir sayıya çevirir; değilse açıklayıcı hata verir."""
+    if isinstance(deger, bool):
+        raise ValueError(f"{alan_adi} sayısal olmalıdır.")
+    try:
+        sayi = float(deger)
+    except (TypeError, ValueError):
+        raise ValueError(f"{alan_adi} sayısal olmalıdır.") from None
+    if not math.isfinite(sayi) or sayi <= 0:
+        raise ValueError(f"{alan_adi} sıfırdan büyük ve sonlu olmalıdır.")
+    return sayi
 
 
 class Karadelik:
     """Bir karadeliğin temel fiziksel özelliklerini tutan sınıf."""
 
     def __init__(self, isim, kutle_gunes, uzaklik_isik_yili, galaksi):
-        self.isim = isim
-        self.kutle_gunes = kutle_gunes
-        self.uzaklik_isik_yili = uzaklik_isik_yili
-        self.galaksi = galaksi
-        self.kutle_kg = kutle_gunes * GUNES_KUTLESI
+        if not isinstance(isim, str) or not isim.strip():
+            raise ValueError("Karadeliğin adı boş olamaz.")
+        if not isinstance(galaksi, str) or not galaksi.strip():
+            raise ValueError("Galaksi adı boş olamaz.")
+
+        self.isim = isim.strip()
+        self.kutle_gunes = _pozitif_sayi(kutle_gunes, "Kütle")
+        if self.kutle_gunes > MAKSIMUM_KUTLE_GUNES:
+            ust_sinir = f"{MAKSIMUM_KUTLE_GUNES:,.0f}".replace(",", ".")
+            raise ValueError(
+                f"Kütle {ust_sinir} Güneş kütlesini aşamaz."
+            )
+        self.uzaklik_isik_yili = _pozitif_sayi(
+            uzaklik_isik_yili, "Uzaklık"
+        )
+        self.galaksi = galaksi.strip()
+        self.kutle_kg = self.kutle_gunes * GUNES_KUTLESI
         # Olay ufku sıralama ve filtrelemede tekrar hesaplanmasın diye bir kez saklanır
         self.olay_ufku_km = self.olay_ufku_hesapla()
 
@@ -40,4 +68,4 @@ class Karadelik:
             self.kutle_gunes,
             self.uzaklik_isik_yili,
             self.galaksi,
-         ]
+        ]

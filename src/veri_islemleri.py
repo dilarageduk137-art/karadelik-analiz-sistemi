@@ -12,6 +12,22 @@ VARSAYILAN_CSV = os.path.join(PROJE_DIZINI, "data", "karadelikler.csv")
 CSV_BASLIKLARI = ["isim", "kutle_gunes", "uzaklik_isik_yili", "galaksi"]
 
 
+def _satiri_karadelige_cevir(satir_no, satir, gorulen_isimler):
+    """Satırı Karadelik'e çevirir; sorun varsa hata metnini döndürür."""
+    if len(satir) != len(CSV_BASLIKLARI):
+        return None, (
+            f"Satır {satir_no}: 4 sütun bekleniyor, "
+            f"{len(satir)} sütun bulundu."
+        )
+    try:
+        karadelik = Karadelik(*satir)
+    except ValueError as hata:
+        return None, f"Satır {satir_no}: {hata}"
+    if karadelik.isim.casefold() in gorulen_isimler:
+        return None, f"Satır {satir_no}: '{karadelik.isim}' tekrarlanıyor."
+    return karadelik, None
+
+
 def csv_oku(dosya_yolu=VARSAYILAN_CSV):
     """CSV'den geçerli karadelikleri ve satır hatalarını ayrı döndürür."""
     karadelikler = []
@@ -32,27 +48,13 @@ def csv_oku(dosya_yolu=VARSAYILAN_CSV):
                 ]
 
             for satir_no, satir in enumerate(okuyucu, start=2):
-                if len(satir) != len(CSV_BASLIKLARI):
-                    hatalar.append(
-                        f"Satır {satir_no}: 4 sütun bekleniyor, "
-                        f"{len(satir)} sütun bulundu."
-                    )
+                karadelik, hata = _satiri_karadelige_cevir(
+                    satir_no, satir, gorulen_isimler
+                )
+                if hata:
+                    hatalar.append(hata)
                     continue
-
-                try:
-                    karadelik = Karadelik(*satir)
-                except ValueError as hata:
-                    hatalar.append(f"Satır {satir_no}: {hata}")
-                    continue
-
-                isim_anahtari = karadelik.isim.casefold()
-                if isim_anahtari in gorulen_isimler:
-                    hatalar.append(
-                        f"Satır {satir_no}: '{karadelik.isim}' tekrarlanıyor."
-                    )
-                    continue
-
-                gorulen_isimler.add(isim_anahtari)
+                gorulen_isimler.add(karadelik.isim.casefold())
                 karadelikler.append(karadelik)
     except (OSError, UnicodeError, csv.Error) as hata:
         return [], [f"CSV dosyası okunamadı: {hata}"]
@@ -123,7 +125,9 @@ def filtrele(veriler, tur=None, en_az_kutle=None, en_cok_kutle=None):
         except (TypeError, ValueError):
             raise ValueError(f"{ad} sayısal olmalıdır.") from None
         if not math.isfinite(sayi) or sayi < 0:
-            raise ValueError(f"{ad} negatif veya sonlu olmayan bir sayı olamaz.")
+            raise ValueError(
+                f"{ad} negatif veya sonlu olmayan bir sayı olamaz."
+            )
         sinirlar.append(sayi)
     en_az_kutle, en_cok_kutle = sinirlar
     if (
@@ -182,7 +186,7 @@ def istatistik_hesapla(veriler):
     }
 
 
-def _sayi_yaz(deger, ondalik=2):
+def sayi_yaz(deger, ondalik=2):
     """Sayıları Türkçe binlik ve ondalık ayıracıyla biçimlendirir."""
     metin = f"{deger:,.{ondalik}f}"
     return metin.replace(",", "_").replace(".", ",").replace("_", ".")
@@ -198,10 +202,10 @@ def tablo_olustur(veriler):
     for item in veriler:
         satirlar.append([
             item.isim,
-            _sayi_yaz(item.kutle_gunes),
+            sayi_yaz(item.kutle_gunes),
             item.tur_belirle(),
-            _sayi_yaz(item.uzaklik_isik_yili),
-            _sayi_yaz(item.olay_ufku_km, 6),
+            sayi_yaz(item.uzaklik_isik_yili),
+            sayi_yaz(item.olay_ufku_km, 6),
             item.galaksi,
         ])
 
@@ -217,7 +221,10 @@ def tablo_olustur(veriler):
     )
     ayirici = "-+-".join("-" * genislik for genislik in genislikler)
     veri_satirlari = [
-        " | ".join(deger.ljust(genislikler[indeks]) for indeks, deger in enumerate(satir))
+        " | ".join(
+            deger.ljust(genislikler[indeks])
+            for indeks, deger in enumerate(satir)
+        )
         for satir in satirlar
     ]
     return "\n".join([baslik_satiri, ayirici] + veri_satirlari)

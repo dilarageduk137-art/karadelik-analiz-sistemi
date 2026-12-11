@@ -10,6 +10,7 @@ from .veri_islemleri import (
     csv_oku,
     filtrele,
     istatistik_hesapla,
+    sayi_yaz,
     secim_sirala,
     tablo_olustur,
     tekrar_var_mi,
@@ -47,19 +48,23 @@ def _karadelik_sec(veriler):
 
 
 def _istatistik_yaz(veriler):
+    """Kayıt sayısını, kütle istatistiklerini ve tür dağılımını yazar."""
     sonuc = istatistik_hesapla(veriler)
+    ortalama = sayi_yaz(sonuc["ortalama_kutle"])
+    medyan = sayi_yaz(sonuc["medyan_kutle"])
     print(f"Toplam kayıt: {sonuc['toplam']}")
-    print(f"Ortalama kütle: {sonuc['ortalama_kutle']:,.2f} Güneş kütlesi")
-    print(f"Medyan kütle: {sonuc['medyan_kutle']:,.2f} Güneş kütlesi")
+    print(f"Ortalama kütle: {ortalama} Güneş kütlesi")
+    print(f"Medyan kütle: {medyan} Güneş kütlesi")
     if sonuc["en_kucuk_kutle"] is not None:
-        print(f"En küçük kütle: {sonuc['en_kucuk_kutle']:,.2f}")
-        print(f"En büyük kütle: {sonuc['en_buyuk_kutle']:,.2f}")
+        print(f"En küçük kütle: {sayi_yaz(sonuc['en_kucuk_kutle'])}")
+        print(f"En büyük kütle: {sayi_yaz(sonuc['en_buyuk_kutle'])}")
     print("Tür dağılımı:")
     for tur, sayi in sonuc["tur_dagilimi"].items():
         print(f"  {tur}: {sayi}")
 
 
 def _listele(veriler):
+    """Kayıtları tablo olarak gösterir; liste boşsa uyarır."""
     if not veriler:
         print("Gösterilecek geçerli kayıt yok.")
     else:
@@ -71,7 +76,10 @@ def _menu_goster(kayit_sayisi, atlanan_satir_sayisi):
     genislik = 60
     satirlar = [
         "KARADELİK ANALİZ SİSTEMİ",
-        f"Geçerli kayıt: {kayit_sayisi}  |  Atlanan CSV satırı: {atlanan_satir_sayisi}",
+        (
+            f"Geçerli kayıt: {kayit_sayisi}  |  "
+            f"Atlanan CSV satırı: {atlanan_satir_sayisi}"
+        ),
         "",
         "[1] Karadelikleri listele",
         "[2] Karadelikleri sırala",
@@ -93,6 +101,7 @@ def _menu_goster(kayit_sayisi, atlanan_satir_sayisi):
 
 
 def _sirala(veriler):
+    """Seçilen alana göre Selection Sort ile sıralayıp gösterir."""
     alanlar = {
         "1": ("isim", "ada göre"),
         "2": ("kutle_gunes", "kütleye göre"),
@@ -113,6 +122,7 @@ def _sirala(veriler):
 
 
 def _ara_ve_filtrele(veriler):
+    """Ada veya galaksiye göre arar ya da türe göre filtreler."""
     print("1. Ad veya galaksi ara  2. Türe göre filtrele")
     secim = input("Seçim: ").strip()
     if secim == "1":
@@ -136,24 +146,29 @@ def _ara_ve_filtrele(veriler):
 
 
 def _yaklasma_simulasyonu(veriler):
+    """Bir cismin olay ufkuna yaklaşmasını uzaklık adımlarıyla gösterir."""
     karadelik = _karadelik_sec(veriler)
     if karadelik is None:
         return
     olay_ufku = karadelik.olay_ufku_km
-    print(f"{karadelik.isim} için olay ufku: {olay_ufku:,.6f} km")
+    print(f"{karadelik.isim} için olay ufku: {sayi_yaz(olay_ufku)} km")
     print("Cisim olay ufkuna doğru yaklaşıyor:")
     for katsayi in (3.0, 2.0, 1.5, 1.0, 0.5):
-        uzaklik = katsayi * olay_ufku
+        uzaklik = sayi_yaz(katsayi * olay_ufku)
         if katsayi > 1:
-            print(f"  {uzaklik:,.6f} km: olay ufkunun dışında")
+            print(f"  {uzaklik} km: olay ufkunun dışında")
         elif katsayi == 1:
-            print(f"  {uzaklik:,.6f} km: olay ufkuna ulaştı")
+            print(f"  {uzaklik} km: olay ufkuna ulaştı")
         else:
-            print(f"  {uzaklik:,.6f} km: olay ufkunun içinde")
+            print(f"  {uzaklik} km: olay ufkunun içinde")
     print("Bu, uzaklığı adım adım gösteren basit bir eğitim simülasyonudur.")
 
 
 def _yeni_karadelik_ekle(veriler, veritabani):
+    """Kullanıcıdan yeni kayıt alır, doğrular ve veritabanına ekler."""
+    if veritabani is None:
+        print("Veritabanı kullanılamadığı için yeni kayıt eklenemiyor.")
+        return
     try:
         isim = input("Karadelik adı: ")
         kutle = input("Kütle (Güneş kütlesi): ")
@@ -175,32 +190,45 @@ def _yeni_karadelik_ekle(veriler, veritabani):
 
 
 def _knn_testi(veriler):
+    """k-NN modelinin doğruluğunu ölçer ve yanlış tahminleri gösterir."""
     if len(veriler) < 2:
         print("Doğruluk testi için en az iki geçerli kayıt gerekir.")
         return
     sonuc = dogruluk_testi(veriler, k=3)
     print(
         f"k-NN doğruluğu: {sonuc['dogru']}/{sonuc['toplam']} "
-        f"(%{sonuc['yuzde']:.1f})"
+        f"(%{sayi_yaz(sonuc['yuzde'], 1)})"
     )
+    for tahmin in sonuc["tahminler"]:
+        if not tahmin["dogru"]:
+            print(
+                f"  Yanlış tahmin: {tahmin['isim']} "
+                f"(gerçek: {tahmin['gercek_tur']}, "
+                f"model: {tahmin['tahmin']})"
+            )
     print("Test, her kaydı sırayla eğitim listesinden çıkararak yapılır.")
 
 
 def _rapor_disa_aktar(veriler, hatalar):
+    """İstatistikleri, tabloyu ve CSV hatalarını metin dosyasına yazar."""
     sonuc = istatistik_hesapla(veriler)
-    rapor_yolu = os.path.join(os.path.dirname(VARSAYILAN_CSV), "analiz_raporu.txt")
+    rapor_yolu = os.path.join(
+        os.path.dirname(VARSAYILAN_CSV), "analiz_raporu.txt"
+    )
     satirlar = [
         "KARADELİK ANALİZ RAPORU",
         "=" * 24,
         f"Geçerli kayıt: {sonuc['toplam']}",
         f"Hatalı CSV satırı: {len(hatalar)}",
-        f"Ortalama kütle: {sonuc['ortalama_kutle']:.2f} Güneş kütlesi",
-        f"Medyan kütle: {sonuc['medyan_kutle']:.2f} Güneş kütlesi",
+        f"Ortalama kütle: {sayi_yaz(sonuc['ortalama_kutle'])} Güneş kütlesi",
+        f"Medyan kütle: {sayi_yaz(sonuc['medyan_kutle'])} Güneş kütlesi",
         "Tür dağılımı:",
     ]
     for tur, sayi in sonuc["tur_dagilimi"].items():
         satirlar.append(f"  {tur}: {sayi}")
-    satirlar.extend(["", "Kayıt tablosu:", tablo_olustur(veriler), "", "CSV hataları:"])
+    satirlar.extend([
+        "", "Kayıt tablosu:", tablo_olustur(veriler), "", "CSV hataları:",
+    ])
     satirlar.extend(f"  {hata}" for hata in hatalar)
 
     try:
@@ -212,16 +240,32 @@ def _rapor_disa_aktar(veriler, hatalar):
     print(f"Rapor kaydedildi: {rapor_yolu}")
 
 
+def _veritabanini_hazirla(csv_verileri):
+    """Veritabanını açıp kayıtları okur; açılamazsa None döndürür."""
+    try:
+        veritabani = Veritabani()
+        veritabani.toplu_kayit_ekle(csv_verileri)
+        return veritabani, veritabani.verileri_oku()
+    except (OSError, sqlite3.Error) as hata:
+        print(f"Veritabanı açılamadı, yalnızca CSV kullanılacak: {hata}")
+        return None, []
+
+
+def _verileri_yukle():
+    """CSV'yi okur, SQLite'a aktarır ve iki kaynağı birleştirir."""
+    csv_verileri, hatalar = csv_oku()
+    veritabani, db_verileri = _veritabanini_hazirla(csv_verileri)
+    veriler = _verileri_birlestir(csv_verileri, db_verileri)
+    if hatalar:
+        print(f"{len(hatalar)} hatalı veya tekrarlı CSV satırı atlandı:")
+        for hata in hatalar:
+            print(f"  - {hata}")
+    return veriler, hatalar, veritabani
+
+
 def arayuzu_baslat():
     """CSV ve SQLite verilerini birleştirerek 1-8 menüsünü başlatır."""
-    csv_verileri, hatalar = csv_oku()
-    veritabani = Veritabani()
-    veritabani.toplu_kayit_ekle(csv_verileri)
-    veriler = _verileri_birlestir(csv_verileri, veritabani.verileri_oku())
-
-    if hatalar:
-        print(f"{len(hatalar)} hatalı veya tekrarlı CSV satırı atlandı.")
-
+    veriler, hatalar, veritabani = _verileri_yukle()
     secenekler = {
         "1": lambda: _listele(veriler),
         "2": lambda: _sirala(veriler),

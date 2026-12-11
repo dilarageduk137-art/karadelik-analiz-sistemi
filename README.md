@@ -43,6 +43,44 @@ CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Örnek
 
 Yeni kayıtlar `karadelikler.db` dosyasına yazılır. Rapor `data/analiz_raporu.txt` konumuna kaydedilir. Bu iki dosya uygulama tarafından üretilir ve Git'e eklenmemelidir.
 
+## Ekip ve görevler
+
+Bireysel proje; tüm bölümlerin sorumlusu **Dilara Gedük**'tür.
+
+| Modül | Kullanılan teknoloji ve yapılar |
+|---|---|
+| `src/karadelik.py` | Sınıf ve nesne, girdi doğrulama, Schwarzschild formülü |
+| `src/veri_islemleri.py` | `csv` modülü, try/except, Selection Sort, istatistik |
+| `src/veritabani.py` | SQLite (`sqlite3` modülü), SQL sorguları |
+| `src/yapay_zeka.py` | Harici kütüphanesiz k-NN, leave-one-out doğruluk testi |
+| `src/arayuz.py`, `main.py` | Konsol menüsü, girdi doğrulama, dosyaya rapor yazma |
+
+## Örnek çıktı
+
+~~~text
+7 hatalı veya tekrarlı CSV satırı atlandı:
+  - Satır 26: Karadeliğin adı boş olamaz.
+  - Satır 27: Kütle sıfırdan büyük ve sonlu olmalıdır.
+  - Satır 28: Kütle sayısal olmalıdır.
+  - Satır 29: Kütle 1.000.000.000.000 Güneş kütlesini aşamaz.
+  - Satır 30: 4 sütun bekleniyor, 2 sütun bulundu.
+  - Satır 31: 'Cygnus X-1' tekrarlanıyor.
+  - Satır 32: Uzaklık sayısal olmalıdır.
+
+Seçimin [0-8]: 4
+Toplam kayıt: 24
+Ortalama kütle: 4.622.426.364,93 Güneş kütlesi
+Medyan kütle: 4.307,50 Güneş kütlesi
+Tür dağılımı:
+  Yıldızsal: 11
+  Orta Kütleli: 4
+  Süper Kütleli: 9
+
+Seçimin [0-8]: 7
+k-NN doğruluğu: 23/24 (%95,8)
+  Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
+~~~
+
 ## Belgeler
 
 - [Veri kaynakları ve değer notları](docs/VERI_KAYNAKLARI.md)

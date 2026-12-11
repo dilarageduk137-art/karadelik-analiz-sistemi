@@ -11,14 +11,18 @@ def _kutle_al(ornek):
     try:
         kutle = float(deger)
     except (TypeError, ValueError):
-        raise ValueError("Tahmin için pozitif bir kütle girilmelidir.") from None
+        raise ValueError(
+            "Tahmin için pozitif bir kütle girilmelidir."
+        ) from None
     if not math.isfinite(kutle) or kutle <= 0:
-        raise ValueError("Tahmin için pozitif ve sonlu bir kütle girilmelidir.")
+        raise ValueError(
+            "Tahmin için pozitif ve sonlu bir kütle girilmelidir."
+        )
     return kutle
 
 
 def tahmin_et(ornek, egitim_verileri, k=3):
-    """Logaritmik kütle uzaklığıyla en yakın komşuların çoğunluk türünü seçer."""
+    """Log kütle farkına göre en yakın k komşunun çoğunluk türünü seçer."""
     if isinstance(k, bool) or not isinstance(k, int) or k < 1:
         raise ValueError("k pozitif bir tam sayı olmalıdır.")
     if not egitim_verileri:
@@ -27,7 +31,9 @@ def tahmin_et(ornek, egitim_verileri, k=3):
     ornek_kutlesi = _kutle_al(ornek)
     komsular = []
     for karadelik in egitim_verileri:
-        uzaklik = abs(math.log10(ornek_kutlesi) - math.log10(karadelik.kutle_gunes))
+        uzaklik = abs(
+            math.log10(ornek_kutlesi) - math.log10(karadelik.kutle_gunes)
+        )
         komsular.append((uzaklik, karadelik.tur_belirle()))
     komsular.sort(key=lambda oge: oge[0])
     secilenler = komsular[:min(k, len(komsular))]

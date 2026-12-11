@@ -14,6 +14,7 @@ class Veritabani:
     """SQLite bağlantılarını kısa işlemler halinde açıp kapatır."""
 
     def __init__(self, db_yolu=VARSAYILAN_DB):
+        """Veritabanı yolunu saklar, klasörü hazırlar, tabloyu kurar."""
         self.db_yolu = db_yolu
         self._memory_baglantisi = None
         self._memory_kapandi = False
@@ -26,15 +27,19 @@ class Veritabani:
         self.tablo_olustur()
 
     def _baglanti_ac(self):
+        """Bağlantı açar; bellek veritabanında tek bağlantıyı kullanır."""
         if self.db_yolu == ":memory:":
             if self._memory_kapandi:
-                raise RuntimeError("Kapatılmış bellek veritabanı yeniden kullanılamaz.")
+                raise RuntimeError(
+                    "Kapatılmış bellek veritabanı yeniden kullanılamaz."
+                )
             return self._memory_baglantisi
         baglanti = sqlite3.connect(self.db_yolu)
         baglanti.row_factory = sqlite3.Row
         return baglanti
 
     def _baglantiyi_kapat(self, baglanti):
+        """Dosya bağlantısını kapatır; bellek bağlantısını açık bırakır."""
         if baglanti is not self._memory_baglantisi:
             baglanti.close()
 
@@ -54,7 +59,8 @@ class Veritabani:
                     CREATE TABLE IF NOT EXISTS karadelikler (
                         isim TEXT PRIMARY KEY COLLATE NOCASE,
                         kutle_gunes REAL NOT NULL CHECK (kutle_gunes > 0),
-                        uzaklik_isik_yili REAL NOT NULL CHECK (uzaklik_isik_yili > 0),
+                        uzaklik_isik_yili REAL NOT NULL
+                            CHECK (uzaklik_isik_yili > 0),
                         galaksi TEXT NOT NULL
                     )
                     """

@@ -28,6 +28,7 @@ class Karadelik:
     """Bir karadeliğin temel fiziksel özelliklerini tutan sınıf."""
 
     def __init__(self, isim, kutle_gunes, uzaklik_isik_yili, galaksi):
+        """Alanları doğrular, kütleyi kg'a çevirir, olay ufkunu hesaplar."""
         if not isinstance(isim, str) or not isim.strip():
             raise ValueError("Karadeliğin adı boş olamaz.")
         if not isinstance(galaksi, str) or not galaksi.strip():
@@ -45,7 +46,8 @@ class Karadelik:
         )
         self.galaksi = galaksi.strip()
         self.kutle_kg = self.kutle_gunes * GUNES_KUTLESI
-        # Olay ufku sıralama ve filtrelemede tekrar hesaplanmasın diye bir kez saklanır
+        # Olay ufku, sıralama ve filtrelemede tekrar tekrar hesaplanmasın
+        # diye nesne oluşurken bir kez hesaplanıp saklanır.
         self.olay_ufku_km = self.olay_ufku_hesapla()
 
     def tur_belirle(self):

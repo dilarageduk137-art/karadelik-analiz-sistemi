@@ -19,7 +19,7 @@ Programlama 1 dönem sonu projesi. Karadelik verilerini CSV'den okur, doğrular,
 
 ## Veri ve sınıflandırma
 
-CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Örnek CSV'deki hatalı ve tekrarlı satırlar doğrulama amacıyla bilerek bırakılmıştır; uygulama bu satırları atlar ve nedenlerini bildirir, kaynak dosyayı değiştirmez.
+CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Örnek CSV'de 24 geçerli kayıt ve doğrulama amacıyla bilerek bırakılmış 7 hatalı/tekrarlı satır bulunur; uygulama hatalı satırları atlar ve nedenlerini bildirir, kaynak dosyayı değiştirmez. Yeni eklenen kayıtların kaynakları ve yaklaşık değer seçimleri [veri kaynakları belgesinde](docs/VERI_KAYNAKLARI.md) açıklanmıştır.
 
 - Yıldızsal: 100 Güneş kütlesinden az.
 - Orta Kütleli: 100 ile 100.000 Güneş kütlesi arası; 100 dahildir, 100.000 dahil değildir.
@@ -45,6 +45,7 @@ Yeni kayıtlar `karadelikler.db` dosyasına yazılır. Rapor `data/analiz_raporu
 
 ## Belgeler
 
+- [Veri kaynakları ve değer notları](docs/VERI_KAYNAKLARI.md)
 - [Mimari açıklaması](docs/MIMARI.md)
 - [Mimari diyagramı (SVG)](docs/karadelik_mimarisi.svg)
 - [Proje raporu (PDF)](docs/karadelik_analiz_sistemi_raporu.pdf)

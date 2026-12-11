@@ -2,11 +2,11 @@
 <html lang="tr"><head><meta charset="utf-8"><title>Karadelik Analiz Sistemi - Proje Raporu</title>
 <style>
 @page{size:A4;margin:15mm 16mm 16mm}*{box-sizing:border-box}body{margin:0;color:#24354a;font-family:Arial,"Segoe UI",sans-serif;font-size:10.5pt;line-height:1.42}
-.page{position:relative;min-height:265mm;page-break-after:always}.page:last-child{page-break-after:auto}.topline{color:#51708f;font-size:9pt;letter-spacing:.6px;text-transform:uppercase}
-h1{color:#142b49;font-size:29pt;line-height:1.08;margin:15mm 0 3mm}h2{color:#142b49;font-size:15pt;margin:7mm 0 2mm}p{margin:2mm 0}
+.page{display:flow-root;position:relative;min-height:240mm;page-break-after:always}.page:last-child{page-break-after:auto}.topline{color:#51708f;font-size:9pt;letter-spacing:.6px;text-transform:uppercase}
+h1{color:#142b49;font-size:29pt;line-height:1.08;margin:10mm 0 3mm}h2{color:#142b49;font-size:15pt;margin:7mm 0 2mm}p{margin:2mm 0}
 .subtitle{color:#52718f;font-size:14pt;margin:0 0 9mm}.hero{background:#142b49;color:#fff;border-radius:5mm;padding:8mm 9mm}.hero strong{color:#f1c66e}
 .stats{display:flex;gap:4mm;margin:6mm 0}.stat{flex:1;border:1px solid #d9e3ee;border-radius:3mm;padding:4mm;background:#f6f9fc}.stat b{display:block;color:#142b49;font-size:17pt}.stat span{color:#52718f;font-size:9pt}
-.diagram{width:100%;height:108mm;object-fit:contain;margin-top:2mm}.caption{color:#65798f;font-size:8.5pt;text-align:center;margin-top:1mm}
+.diagram{width:100%;height:98mm;object-fit:contain;margin-top:2mm}.caption{color:#65798f;font-size:8.5pt;text-align:center;margin-top:1mm}
 table{width:100%;border-collapse:collapse;margin-top:2mm;font-size:9.5pt}th{background:#e9f0f7;color:#142b49;text-align:left}td,th{border:1px solid #d9e3ee;padding:2.3mm;vertical-align:top}
 code{color:#174e73;font-family:Consolas,monospace}.note{border-left:3px solid #daa943;background:#fff8e9;padding:3mm 4mm;margin-top:4mm}
 ul{margin:2mm 0 0 5mm;padding-left:4mm}li{margin:1mm 0}.footer{position:absolute;bottom:0;left:0;right:0;border-top:1px solid #d9e3ee;padding-top:2mm;color:#718399;font-size:8.5pt}.page-number{float:right}
@@ -15,7 +15,7 @@ ul{margin:2mm 0 0 5mm;padding-left:4mm}li{margin:1mm 0}.footer{position:absolute
 <div class="topline">Programlama 1 · Dönem sonu projesi</div>
 <h1>Karadelik<br>Analiz Sistemi</h1><p class="subtitle">CSV verisi, fizik hesabı ve konsol tabanlı analiz</p>
 <div class="hero"><strong>Projenin amacı</strong><br>Karadelik kayıtlarını doğrulamak, kütlelerine göre sınıflandırmak, Schwarzschild olay ufku yarıçapını hesaplamak ve temel analizleri konsol menüsünde sunmak.</div>
-<div class="stats"><div class="stat"><b>21</b><span>geçerli örnek kayıt</span></div><div class="stat"><b>7</b><span>bilerek hatalı/tekrarlı satır</span></div><div class="stat"><b>6</b><span>Python program modülü</span></div></div>
+<div class="stats"><div class="stat"><b>24</b><span>geçerli örnek kayıt</span></div><div class="stat"><b>7</b><span>bilerek hatalı/tekrarlı satır</span></div><div class="stat"><b>6</b><span>Python program modülü</span></div></div>
 <h2>Mimari ve veri akışı</h2><p>Program main.py üzerinden başlar. Konsol arayüzü veri ve analiz modüllerini çağırır; başlangıç CSV'si korunur, yerel kayıtlar SQLite dosyasında saklanır.</p>
 <img class="diagram" src="karadelik_mimarisi.svg" alt="Karadelik Analiz Sistemi mimari diyagramı"><div class="caption">Bileşenler ve kalıcı veri dosyaları</div>
 <div class="footer">Karadelik Analiz Sistemi <span class="page-number">1 / 2</span></div></section>
@@ -29,9 +29,10 @@ ul{margin:2mm 0 0 5mm;padding-left:4mm}li{margin:1mm 0}.footer{position:absolute
 <tr><td>arayuz.py + main.py</td><td>Konsol menüsü, kullanıcı girdileri ve programın başlatılması.</td></tr>
 </tbody></table>
 <h2>Veri ve sınıflandırma</h2><ul>
-<li>CSV'de 21 geçerli kayıt vardır; 7 hatalı veya tekrarlı satır doğrulama örneği olarak tutulur.</li>
-<li>Dağılım: 9 Yıldızsal, 3 Orta Kütleli, 9 Süper Kütleli; medyan 8.200 Güneş kütlesidir.</li>
-<li>Tür sınırları: Yıldızsal &lt;100; Orta Kütleli 100–&lt;100.000; Süper Kütleli ≥100.000 Güneş kütlesi.</li></ul>
+<li>CSV'de 24 geçerli kayıt vardır; 7 hatalı veya tekrarlı satır doğrulama örneği olarak tutulur.</li>
+<li>Dağılım: 11 Yıldızsal, 4 Orta Kütleli, 9 Süper Kütleli; medyan 4.307,5 Güneş kütlesidir.</li>
+<li>Tür sınırları: Yıldızsal &lt;100; Orta Kütleli 100 - &lt;100.000; Süper Kütleli ≥100.000 Güneş kütlesi.</li></ul>
+<div class="note">Yeni eklenen üç kayıt için kaynaklar ve belirsizlik notları: docs/VERI_KAYNAKLARI.md.</div>
 <div class="note"><b>Yorum:</b> k-NN yüzdesi küçük, etiketli örnek kümesine ait eğitim amaçlı ölçümdür; bilimsel model başarısı iddiası değildir.</div>
 <h2>Menüyü çalıştırma</h2><p>Python 3.10+ yeterlidir. Proje çalışma sırasında harici paket kurmaz. Komut: <code>python main.py</code></p>
 <table><tbody><tr><th>Seçenek</th><td>1 listele · 2 sırala · 3 ara/filtrele · 4 istatistik</td></tr><tr><th>Seçenek</th><td>5 yaklaşma simülasyonu · 6 yeni kayıt · 7 k-NN testi · 8 metin raporu · 0 çıkış</td></tr></tbody></table>

@@ -66,6 +66,32 @@ def _listele(veriler):
         print(tablo_olustur(veriler))
 
 
+def _menu_goster(kayit_sayisi, atlanan_satir_sayisi):
+    """Konsol menüsünü çerçeveli ve okunaklı biçimde gösterir."""
+    genislik = 60
+    satirlar = [
+        "KARADELİK ANALİZ SİSTEMİ",
+        f"Geçerli kayıt: {kayit_sayisi}  |  Atlanan CSV satırı: {atlanan_satir_sayisi}",
+        "",
+        "[1] Karadelikleri listele",
+        "[2] Karadelikleri sırala",
+        "[3] Ara / filtrele",
+        "[4] İstatistikleri göster",
+        "[5] Yaklaşma simülasyonu",
+        "[6] Yeni karadelik kaydet",
+        "[7] k-NN doğruluk testi",
+        "[8] Raporu dışa aktar",
+        "[0] Çıkış",
+    ]
+
+    print("\n+" + "-" * genislik + "+")
+    for indeks, satir in enumerate(satirlar):
+        if indeks in (1, 2):
+            print("|" + "-" * genislik + "|")
+        print("| " + satir.ljust(genislik - 2) + " |")
+    print("+" + "-" * genislik + "+")
+
+
 def _sirala(veriler):
     alanlar = {
         "1": ("isim", "ada göre"),
@@ -193,9 +219,8 @@ def arayuzu_baslat():
     veritabani.toplu_kayit_ekle(csv_verileri)
     veriler = _verileri_birlestir(csv_verileri, veritabani.verileri_oku())
 
-    print(f"{len(csv_verileri)} geçerli CSV kaydı yüklendi.")
     if hatalar:
-        print(f"{len(hatalar)} hatalı/tekrarlı CSV satırı atlandı.")
+        print(f"{len(hatalar)} hatalı veya tekrarlı CSV satırı atlandı.")
 
     secenekler = {
         "1": lambda: _listele(veriler),
@@ -209,20 +234,9 @@ def arayuzu_baslat():
     }
 
     while True:
-        print(
-            "\n=== Karadelik Analiz Sistemi ===\n"
-            "1. Karadelikleri listele\n"
-            "2. Karadelikleri sırala\n"
-            "3. Ara / filtrele\n"
-            "4. İstatistikleri göster\n"
-            "5. Yaklaşma simülasyonu\n"
-            "6. Yeni karadelik kaydet\n"
-            "7. k-NN doğruluk testi\n"
-            "8. Raporu dışa aktar\n"
-            "0. Çıkış"
-        )
+        _menu_goster(len(veriler), len(hatalar))
         try:
-            secim = input("Seçimin: ").strip()
+            secim = input("Seçimin [0-8]: ").strip()
         except EOFError:
             print("\nProgram sonlandırıldı.")
             return

@@ -19,7 +19,7 @@ Programlama 1 dönem sonu projesi. Karadelik verilerini CSV'den okur, doğrular,
 
 ## Veri ve sınıflandırma
 
-CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Örnek CSV'de 24 geçerli kayıt ve doğrulama amacıyla bilerek bırakılmış 7 hatalı/tekrarlı satır bulunur; uygulama hatalı satırları atlar ve nedenlerini bildirir, kaynak dosyayı değiştirmez. Yeni eklenen kayıtların kaynakları ve yaklaşık değer seçimleri [veri kaynakları belgesinde](docs/VERI_KAYNAKLARI.md) açıklanmıştır.
+CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Örnek CSV'de 24 geçerli kayıt ve doğrulama amacıyla bilerek bırakılmış 7 hatalı/tekrarlı satır bulunur; uygulama hatalı satırları atlar ve nedenlerini bildirir, kaynak dosyayı değiştirmez. 24 geçerli kaydın kaynakları, yaklaşık değerleri ve ölçüm belirsizlikleri [veri kaynakları belgesinde](docs/VERI_KAYNAKLARI.md) açıklanmıştır.
 
 - Yıldızsal: 100 Güneş kütlesinden az.
 - Orta Kütleli: 100 ile 100.000 Güneş kütlesi arası; 100 dahildir, 100.000 dahil değildir.

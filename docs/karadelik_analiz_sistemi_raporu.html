@@ -74,7 +74,7 @@ pre.terminal .g { color: #f2c57c; }
 <h2>3. Kullanılan Teknolojiler</h2>
 <table>
 <tr><th style="width:28%">Teknoloji</th><th>Projede ne için kullanıldı</th></tr>
-<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; csv (CSV okuma), sqlite3 (veritabanı), math (log10, isfinite) ve os (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 884 satırdır (sınır 1000).</td></tr>
+<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; csv (CSV okuma), sqlite3 (veritabanı), math (log10, isfinite) ve os (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 903 satırdır (sınır 1000).</td></tr>
 <tr><td>Arayüz: konsol menüsü</td><td>input ve print ile 0–8 menüsü, girdi doğrulama ve sonuçların gösterimi (arayuz.py).</td></tr>
 <tr><td>Veritabanı: SQLite</td><td>Kayıtları karadelikler.db dosyasında saklama, ekleme ve okuma (veritabani.py).</td></tr>
 <tr><td>Yapay zekâ modeli: k-NN</td><td>Kütleye göre tür tahmini ve leave-one-out doğruluk testi; kütüphane kullanmadan yazıldı (yapay_zeka.py).</td></tr>
@@ -260,7 +260,7 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 <tr><td>main.py</td><td>main()</td><td>arayuz modülünü başlatır</td></tr>
 <tr><td>arayuz.py</td><td>arayuzu_baslat(); iç yardımcılar: _verileri_yukle, _veritabanini_hazirla, _verileri_birlestir, _menu_goster, _listele, _sirala, _ara_ve_filtrele, _istatistik_yaz, _yaklasma_simulasyonu, _karadelik_sec, _yeni_karadelik_ekle, _knn_testi, _rapor_disa_aktar, _secenegi_calistir</td><td>Veritabani nesnesi oluşturur; yeni kayıtta Karadelik nesnesi oluşturur</td></tr>
 <tr><td>veri_islemleri.py</td><td>csv_oku, _satiri_karadelige_cevir, tekrar_var_mi, _alan_degeri, secim_sirala, ara, filtrele, istatistik_hesapla, sayi_yaz, _satiri_hizala, tablo_olustur</td><td>CSV satırlarından Karadelik nesneleri oluşturur</td></tr>
-<tr><td>yapay_zeka.py</td><td>tahmin_et, dogruluk_testi, _kutle_al, _uzakligi_al</td><td>Karadelik kütlesi ve türünü kullanır</td></tr>
+<tr><td>yapay_zeka.py</td><td>tahmin_et, dogruluk_testi, _kutle_al, _uzakligi_al, en_sik_tur_dogrulugu</td><td>Karadelik kütlesi ve türünü kullanır</td></tr>
 <tr><td>karadelik.py</td><td>_pozitif_sayi ve Karadelik sınıfı</td><td>Bağımsız modül</td></tr>
 <tr><td>veritabani.py</td><td>Veritabani sınıfı</td><td>verileri_oku() Karadelik üretir</td></tr>
 </table>
@@ -295,17 +295,18 @@ Ortalama kütle: 4.622.426.364,93 Güneş kütlesi
 Medyan kütle: 4.307,50 Güneş kütlesi
 Seçimin [0-8]: <span class="g">7</span>
 k-NN doğruluğu: 23/24 (%95,8)
-  Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)</pre>
+  Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
+Karşılaştırma: hep en sık türü söyleyen basit tahmin 11/24 (%45,8) doğru.</pre>
 <div class="altyazi">Şekil 3. Konsol çıktısından seçilmiş satırlar (7 hatanın 4’ü ve menü kısaltıldı).</div>
-<p>Program 24 geçerli kaydı işledi ve bilerek eklenen 7 hatalı satırın hepsini yakaladı. k-NN 24 kayıttan 23’ünü doğru sınıflandırdı (%95,8); bu, küçük bir veri setinde eğitim amaçlı bir ölçümdür.</p>
+<p>Program 24 geçerli kaydı işledi ve bilerek eklenen 7 hatalı satırın hepsini yakaladı. k-NN 23/24 (%95,8) doğru sınıflandırdı; hep en sık türü söyleyen basit tahmin 11/24’te (%45,8) kalıyor.</p>
 <h3>Karşılaşılan zorluklar</h3>
 <ul>
-<li>Büyük sayılar ve birim dönüşümü: sonuçlar bilinen değerlerle doğrulandı (1 Güneş kütlesi → 2,95 km).</li>
+<li>Büyük sayılar: sonuçlar bilinen değerlerle doğrulandı (1 Güneş kütlesi → 2,95 km).</li>
 <li>Hatalı veriyi programı durdurmadan ayıklamak: try/except ve continue kullanıldı.</li>
 <li>Az örnekli sınıf: 4 orta kütleli kayıt var; modelin tek hatası (M82 X-1) bu sınıftan.</li>
 <li>Türkçe karakterler: CSV dosyası utf-8-sig kodlamasıyla okundu.</li>
 </ul>
-<p><b>Geliştirme önerileri:</b> dönen (Kerr) karadelik modeli, gelgit ve zaman genişlemesi hesapları; matplotlib grafikleri; daha fazla orta kütleli kayıt ile kaynak ve belirsizlik sütunları.</p>
+<p><b>Geliştirme önerileri:</b> Kerr karadelikleri, gelgit ve zaman genişlemesi hesapları, matplotlib grafikleri, daha çok orta kütleli veri.</p>
 </div>
 
 </body>

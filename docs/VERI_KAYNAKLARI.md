@@ -1,6 +1,6 @@
 # Veri Kaynakları ve Değer Notları
 
-Bu belge, `data/karadelikler.csv` dosyasındaki **24 geçerli kaydın** kütle ve uzaklık değerleri için kullanılan kaynakları ve önemli sınırlamaları açıklar. CSV, Programlama 1 kapsamını sade tutmak için kaynak, ölçüm belirsizliği ve uzaklık türü sütunlarını içermez; bu nedenle tablodaki sayılar kesin/tekil ölçüm olarak yorumlanmamalıdır.
+Bu belge, `data/karadelikler.csv` dosyasındaki **34 geçerli kaydın** kütle ve uzaklık değerleri için kullanılan kaynakları ve önemli sınırlamaları açıklar. CSV, Programlama 1 kapsamını sade tutmak için kaynak, ölçüm belirsizliği ve uzaklık türü sütunlarını içermez; bu nedenle tablodaki sayılar kesin/tekil ölçüm olarak yorumlanmamalıdır.
 
 | CSV kaydı | CSV kütlesi (Güneş kütlesi) | CSV uzaklığı (ışık yılı) | Kaynak ve değerlendirme |
 |---|---:|---:|---|

@@ -69,17 +69,19 @@ Bireysel proje; tüm bölümlerin sorumlusu **Dilara Gedük**'tür.
 
 Seçimin [0-8]: 4
 Toplam kayıt: 34
-Ortalama kütle: 4.622.426.364,93 Güneş kütlesi
-Medyan kütle: 4.307,50 Güneş kütlesi
+Ortalama kütle: 3.262.889.201,09 Güneş kütlesi
+Medyan kütle: 11,80 Güneş kütlesi
+En küçük kütle: 3,97
+En büyük kütle: 40.700.000.000,00
 Tür dağılımı:
-  Yıldızsal: 11
+  Yıldızsal: 21
   Orta Kütleli: 4
   Süper Kütleli: 9
 
 Seçimin [0-8]: 7
-k-NN doğruluğu: 23/24 (%95,8)
+k-NN doğruluğu: 33/34 (%97,1)
   Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
-Karşılaştırma: hep en sık türü söyleyen basit tahmin 11/24 (%45,8) doğru.
+Karşılaştırma: hep en sık türü söyleyen basit tahmin 21/34 (%61,8) doğru.
 ~~~
 
 ## Belgeler

@@ -5,32 +5,32 @@
 <title>Karadelik Analiz Sistemi – Proje Raporu</title>
 <style>
 @page { size: A4; margin: 2.2cm 2.2cm 2.2cm; }
-html { font-family: "Segoe UI", "Calibri", "Carlito", "Arial", sans-serif; font-size: 11pt; line-height: 1.42; color: #1e2a38; }
+html { font-family: "Calibri", "Carlito", "Segoe UI", "Arial", sans-serif; font-size: 11pt; line-height: 1.36; color: #1e2a38; }
 body { margin: 0; }
 .sayfa { break-after: page; }
 .sayfa:last-child { break-after: auto; }
 
 /* Üst bilgi */
 .ust-bilgi { font-size: 9.5pt; color: #5b6b7c; letter-spacing: 0.3pt; text-transform: uppercase; margin-bottom: 2pt; }
-.kapak-cizgi { height: 4pt; width: 70pt; background: #1d4ed8; margin: 10pt 0 14pt; border-radius: 2pt; }
+.kapak-cizgi { height: 4pt; width: 70pt; background: #1d4ed8; margin: 8pt 0 6pt; border-radius: 2pt; }
 
 /* Başlık */
-h1 { font-size: 26pt; line-height: 1.12; margin: 4pt 0 6pt; color: #0f172a; font-weight: 800; letter-spacing: -0.5pt; }
-.alt-baslik { font-size: 11.5pt; color: #475569; margin-bottom: 16pt; font-weight: 400; }
+h1 { font-size: 24pt; line-height: 1.12; margin: 4pt 0 6pt; color: #0f172a; font-weight: 800; letter-spacing: -0.5pt; }
+.alt-baslik { font-size: 11.5pt; color: #475569; margin-bottom: 6pt; font-weight: 400; }
 
 /* Bölüm başlıkları */
-h2 { font-size: 14pt; margin: 16pt 0 8pt; color: #0f172a; font-weight: 700; padding-left: 10pt; border-left: 4pt solid #1d4ed8; }
-h3 { font-size: 11pt; margin: 10pt 0 4pt; color: #1d4ed8; font-weight: 600; }
+h2 { font-size: 14pt; margin: 11pt 0 5pt; color: #0f172a; font-weight: 700; padding-left: 10pt; border-left: 4pt solid #1d4ed8; }
+h3 { font-size: 11pt; margin: 8pt 0 3pt; color: #1d4ed8; font-weight: 600; }
 
-p { margin: 0 0 5pt; text-align: justify; }
+p { margin: 0 0 4pt; text-align: justify; }
 strong { color: #0f172a; }
 
-ul, ol { margin: 0 0 6pt; padding-left: 20pt; }
-li { margin-bottom: 3pt; }
+ul, ol { margin: 0 0 5pt; padding-left: 17pt; }
+li { margin-bottom: 2.5pt; }
 
 /* Tablolar */
-table { width: 100%; border-collapse: collapse; margin: 5pt 0 10pt; font-size: 10pt; }
-th, td { border: 0.75pt solid #cbd5e1; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+table { width: 100%; border-collapse: collapse; margin: 3pt 0 7pt; font-size: 10pt; }
+th, td { border: 0.75pt solid #cbd5e1; padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
 th { background: #1d4ed8; color: #ffffff; font-weight: 600; text-align: left; }
 tr:nth-child(even) td { background: #f8fafc; }
 td.etiket { width: 30%; font-weight: 600; background: #eff6ff; color: #0f172a; }
@@ -42,9 +42,9 @@ pre.terminal { font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size
 pre.terminal .g { color: #fbbf24; }
 
 /* Şekiller */
-.sekil { text-align: center; margin: 6pt 0 3pt; }
+.sekil { text-align: center; margin: 4pt 0 2pt; }
 .sekil svg { display: block; margin: 0 auto; }
-.altyazi { font-size: 9pt; color: #64748b; text-align: center; margin: 3pt 0 8pt; font-style: italic; }
+.altyazi { font-size: 9pt; color: #64748b; text-align: center; margin: 2pt 0 6pt; font-style: italic; }
 .not { font-size: 9.5pt; color: #64748b; }
 
 /* Ekran görünümü */
@@ -76,13 +76,13 @@ pre.terminal .g { color: #fbbf24; }
 <h2>2. Problem Tanımı</h2>
 <p><strong>Problem.</strong> Karadeliklerin kütle ve uzaklık bilgileri NASA, ESA ve bilimsel makalelerde farklı birimlerle (kpc, Mpc, ışık yılı) ve dağınık biçimde verilir. Bu değerler bir tabloya derlendiğinde eksik, hatalı ya da tekrarlanan satırlar oluşabilir. Olay ufku yarıçapını bulmak için kütlenin kilograma çevrilip <em>Rs = 2GM / c²</em> formülüne konması gerekir; kütleler 10³¹ ile 10⁴¹ kg arasında olduğundan elle hesap hataya çok açıktır.</p>
 <p><strong>Kimi ilgilendiriyor?</strong> Karadelikleri derste karşılaştırmak isteyen fizik ve astronomi öğretmenlerini, öğrencileri ve bilim meraklılarını.</p>
-<p><strong>Neden sorun?</strong> Tek bir hatalı satır ya da birim hatası bütün karşılaştırmayı bozar. En hafif (6,3) ve en ağır (40,7 milyar Güneş kütlesi) karadelik arasında 6 milyar kattan fazla fark olduğundan ölçeği sezmek de zordur.</p>
+<p><strong>Neden sorun?</strong> Tek bir hatalı satır ya da birim hatası bütün karşılaştırmayı bozar. En hafif (3,97) ve en ağır (40,7 milyar Güneş kütlesi) karadelik arasında 10 milyar kattan fazla fark olduğundan ölçeği sezmek de zordur.</p>
 <p><strong>Amaç.</strong> Karadelik verisini CSV dosyasından okuyup doğrulayan, her karadeliğin olay ufkunu hesaplayıp türünü belirleyen, kayıtları SQLite veritabanında saklayan ve türü k-en yakın komşu (k-NN) modeliyle tahmin edip doğruluğunu ölçen bir Python konsol uygulaması geliştirmek.</p>
 <p><strong>Kapsam.</strong> Program CSV okuma ve doğrulama, listeleme, Selection Sort ile sıralama, arama ve filtreleme, istatistik (ortalama, medyan, tür dağılımı), olay ufkuna yaklaşma simülasyonu, yeni kayıt ekleme, k-NN doğruluk testi ve metin raporu işlemlerini yapar. 1000 satır sınırı nedeniyle dönen (Kerr) karadelikler, grafik arayüz ve internetten canlı veri çekme kapsam dışında bırakılmıştır. Veri değerlerinin kaynakları docs/VERI_KAYNAKLARI.md dosyasındadır.</p>
 <p><strong>Yenilik.</strong> Projeyi benzer örneklerden ayıran özellikler:</p>
 <ul>
 <li>Hatalı satırlar satır numarası ve nedeniyle raporlanır; program durmaz.</li>
-<li>Kütleler çok çarpık dağıldığı için ortalamanın yanında medyan da hesaplanır (ortalama 4,6 milyar, medyan 4.307,5 Güneş kütlesi).</li>
+<li>Kütleler çok çarpık dağıldığı için ortalamanın yanında medyan da hesaplanır (ortalama 3,26 milyar, medyan 11,8 Güneş kütlesi).</li>
 <li>Tür, sınırlar modele verilmeden k-NN ile tahmin edilir ve leave-one-out yöntemiyle test edilir.</li>
 <li>Kayıtlar SQLite’ta kalıcı tutulur; aynı ad ikinci kez eklenmez.</li>
 </ul>
@@ -92,7 +92,7 @@ pre.terminal .g { color: #fbbf24; }
 <h2>3. Kullanılan Teknolojiler</h2>
 <table>
 <tr><th style="width:28%">Teknoloji</th><th>Projede ne için kullanıldı</th></tr>
-<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 913 satırdır (sınır 1000).</td></tr>
+<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 903 satırdır (sınır 1000).</td></tr>
 <tr><td>Arayüz: konsol menüsü</td><td><em>input</em> ve <em>print</em> ile 0–8 menüsü, girdi doğrulama ve sonuçların gösterimi (<em>arayuz.py</em>).</td></tr>
 <tr><td>Veritabanı: SQLite</td><td>Kayıtları <em>karadelikler.db</em> dosyasında saklama, ekleme ve okuma (<em>veritabani.py</em>).</td></tr>
 <tr><td>Yapay zekâ modeli: k-NN</td><td>Kütleye göre tür tahmini ve leave-one-out doğruluk testi; kütüphane kullanmadan yazıldı (<em>yapay_zeka.py</em>).</td></tr>
@@ -309,14 +309,14 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 | Geçerli kayıt: 34  |  Atlanan CSV satırı: 7                |
 Seçimin [0-8]: 4
 Toplam kayıt: 34
-Ortalama kütle: 4.622.426.364,93 Güneş kütlesi
-Medyan kütle: 4.307,50 Güneş kütlesi
+Ortalama kütle: 3.262.889.201,09 Güneş kütlesi
+Medyan kütle: 11,80 Güneş kütlesi
 Seçimin [0-8]: 7
-k-NN doğruluğu: 29/34 (%85,3)
+k-NN doğruluğu: 33/34 (%97,1)
   Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
-Karşılaştırma: hep en sık türü söyleyen basit tahmin 15/34 (%44,1) doğru.</pre>
+Karşılaştırma: hep en sık türü söyleyen basit tahmin 21/34 (%61,8) doğru.</pre>
 <div class="altyazi">Şekil 3. Konsol çıktısından seçilmiş satırlar (7 hatanın 4’ü ve menü kısaltıldı).</div>
-<p>Program 34 geçerli kaydı işledi ve bilerek eklenen 7 hatalı satırın hepsini yakaladı.</p>
+<p>Program 34 geçerli kaydı işledi ve bilerek eklenen 7 hatalı satırın hepsini yakaladı. k-NN 33/34 (%97,1) doğru sınıflandırdı; hep en sık türü söyleyen basit tahmin 21/34’te (%61,8) kalıyor.</p>
 <h3>Karşılaşılan zorluklar</h3>
 <ul>
 <li>Büyük sayılar: sonuçlar bilinen değerlerle doğrulandı (1 Güneş kütlesi → 2,95 km).</li>

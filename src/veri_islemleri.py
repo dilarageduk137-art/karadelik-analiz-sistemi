@@ -9,6 +9,10 @@ from .karadelik import Karadelik, TURLER
 
 PROJE_DIZINI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VARSAYILAN_CSV = os.path.join(PROJE_DIZINI, "data", "karadelikler.csv")
+SIRALAMA_ALANLARI = (
+    "isim", "kutle_gunes", "uzaklik_isik_yili", "olay_ufku_km", "galaksi",
+    "tur",
+)
 CSV_BASLIKLARI = ["isim", "kutle_gunes", "uzaklik_isik_yili", "galaksi"]
 
 
@@ -40,7 +44,10 @@ def csv_oku(dosya_yolu=VARSAYILAN_CSV):
             basliklar = next(okuyucu, None)
             if basliklar is None:
                 return [], ["CSV dosyası boş."]
-            basliklar = [baslik.strip() for baslik in basliklar]
+            temiz_basliklar = []
+            for baslik in basliklar:
+                temiz_basliklar.append(baslik.strip())
+            basliklar = temiz_basliklar
             if basliklar != CSV_BASLIKLARI:
                 return [], [
                     "CSV sütunları şu sırada olmalı: "
@@ -65,31 +72,42 @@ def csv_oku(dosya_yolu=VARSAYILAN_CSV):
 def tekrar_var_mi(veriler, karadelik):
     """Adı büyük/küçük harften bağımsız olarak listede var mı diye bakar."""
     aranacak_isim = karadelik.isim.casefold()
-    return any(item.isim.casefold() == aranacak_isim for item in veriler)
+    for item in veriler:
+        if item.isim.casefold() == aranacak_isim:
+            return True
+    return False
+
+
+def _alan_degeri(item, alan):
+    """Sıralamada karşılaştırılacak değeri (ad, kütle, uzaklık...) verir."""
+    if alan == "isim":
+        return item.isim.casefold()
+    if alan == "kutle_gunes":
+        return item.kutle_gunes
+    if alan == "uzaklik_isik_yili":
+        return item.uzaklik_isik_yili
+    if alan == "olay_ufku_km":
+        return item.olay_ufku_km
+    if alan == "galaksi":
+        return item.galaksi.casefold()
+    return item.tur_belirle()
 
 
 def secim_sirala(veriler, alan="kutle_gunes", azalan=False):
     """Verileri istenen alana göre Selection Sort ile sıralar."""
-    anahtarlar = {
-        "isim": lambda item: item.isim.casefold(),
-        "kutle_gunes": lambda item: item.kutle_gunes,
-        "uzaklik_isik_yili": lambda item: item.uzaklik_isik_yili,
-        "olay_ufku_km": lambda item: item.olay_ufku_km,
-        "galaksi": lambda item: item.galaksi.casefold(),
-        "tur": lambda item: item.tur_belirle(),
-    }
-    if alan not in anahtarlar:
+    if alan not in SIRALAMA_ALANLARI:
         raise ValueError(f"Sıralama alanı desteklenmiyor: {alan}")
 
     sonuc = list(veriler)
-    anahtar = anahtarlar[alan]
     for baslangic in range(len(sonuc) - 1):
         secilen = baslangic
         for indeks in range(baslangic + 1, len(sonuc)):
+            yeni = _alan_degeri(sonuc[indeks], alan)
+            eski = _alan_degeri(sonuc[secilen], alan)
             if azalan:
-                daha_uygun = anahtar(sonuc[indeks]) > anahtar(sonuc[secilen])
+                daha_uygun = yeni > eski
             else:
-                daha_uygun = anahtar(sonuc[indeks]) < anahtar(sonuc[secilen])
+                daha_uygun = yeni < eski
             if daha_uygun:
                 secilen = indeks
         sonuc[baslangic], sonuc[secilen] = sonuc[secilen], sonuc[baslangic]
@@ -101,11 +119,13 @@ def ara(veriler, arama_metni):
     arama_metni = str(arama_metni).strip().casefold()
     if not arama_metni:
         return []
-    return [
-        item for item in veriler
-        if arama_metni in item.isim.casefold()
-        or arama_metni in item.galaksi.casefold()
-    ]
+    sonuc = []
+    for item in veriler:
+        isimde_var = arama_metni in item.isim.casefold()
+        galakside_var = arama_metni in item.galaksi.casefold()
+        if isimde_var or galakside_var:
+            sonuc.append(item)
+    return sonuc
 
 
 def filtrele(veriler, tur=None, en_az_kutle=None, en_cok_kutle=None):
@@ -123,7 +143,7 @@ def filtrele(veriler, tur=None, en_az_kutle=None, en_cok_kutle=None):
         try:
             sayi = float(deger)
         except (TypeError, ValueError):
-            raise ValueError(f"{ad} sayısal olmalıdır.") from None
+            raise ValueError(f"{ad} sayısal olmalıdır.")
         if not math.isfinite(sayi) or sayi < 0:
             raise ValueError(
                 f"{ad} negatif veya sonlu olmayan bir sayı olamaz."
@@ -152,9 +172,13 @@ def filtrele(veriler, tur=None, en_az_kutle=None, en_cok_kutle=None):
 def istatistik_hesapla(veriler):
     """Sayı, kütle ortalaması/medyanı ve tür dağılımını döndürür."""
     sayi = len(veriler)
-    dagilim = {tur: 0 for tur in TURLER}
+    dagilim = {}
+    for tur in TURLER:
+        dagilim[tur] = 0
+    toplam_kutle = 0.0
     for item in veriler:
         dagilim[item.tur_belirle()] += 1
+        toplam_kutle += item.kutle_gunes
 
     if sayi == 0:
         return {
@@ -178,7 +202,7 @@ def istatistik_hesapla(veriler):
 
     return {
         "toplam": sayi,
-        "ortalama_kutle": sum(item.kutle_gunes for item in veriler) / sayi,
+        "ortalama_kutle": toplam_kutle / sayi,
         "medyan_kutle": medyan,
         "en_kucuk_kutle": sirali_kutleler[0].kutle_gunes,
         "en_buyuk_kutle": sirali_kutleler[-1].kutle_gunes,
@@ -190,6 +214,14 @@ def sayi_yaz(deger, ondalik=2):
     """Sayıları Türkçe binlik ve ondalık ayıracıyla biçimlendirir."""
     metin = f"{deger:,.{ondalik}f}"
     return metin.replace(",", "_").replace(".", ",").replace("_", ".")
+
+
+def _satiri_hizala(degerler, genislikler):
+    """Her değeri sütun genişliğine göre doldurup " | " ile birleştirir."""
+    parcalar = []
+    for indeks, deger in enumerate(degerler):
+        parcalar.append(deger.ljust(genislikler[indeks]))
+    return " | ".join(parcalar)
 
 
 def tablo_olustur(veriler):
@@ -215,16 +247,13 @@ def tablo_olustur(veriler):
         for satir in satirlar:
             genislik = max(genislik, len(satir[indeks]))
         genislikler.append(genislik)
-    baslik_satiri = " | ".join(
-        baslik.ljust(genislikler[indeks])
-        for indeks, baslik in enumerate(basliklar)
-    )
-    ayirici = "-+-".join("-" * genislik for genislik in genislikler)
-    veri_satirlari = [
-        " | ".join(
-            deger.ljust(genislikler[indeks])
-            for indeks, deger in enumerate(satir)
-        )
-        for satir in satirlar
+    cizgiler = []
+    for genislik in genislikler:
+        cizgiler.append("-" * genislik)
+    tablo_satirlari = [
+        _satiri_hizala(basliklar, genislikler),
+        "-+-".join(cizgiler),
     ]
-    return "\n".join([baslik_satiri, ayirici] + veri_satirlari)
+    for satir in satirlar:
+        tablo_satirlari.append(_satiri_hizala(satir, genislikler))
+    return "\n".join(tablo_satirlari)

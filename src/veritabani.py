@@ -20,7 +20,6 @@ class Veritabani:
         self._memory_kapandi = False
         if self.db_yolu == ":memory:":
             self._memory_baglantisi = sqlite3.connect(":memory:")
-            self._memory_baglantisi.row_factory = sqlite3.Row
         else:
             klasor = os.path.dirname(os.path.abspath(self.db_yolu))
             os.makedirs(klasor, exist_ok=True)
@@ -34,9 +33,7 @@ class Veritabani:
                     "Kapatılmış bellek veritabanı yeniden kullanılamaz."
                 )
             return self._memory_baglantisi
-        baglanti = sqlite3.connect(self.db_yolu)
-        baglanti.row_factory = sqlite3.Row
-        return baglanti
+        return sqlite3.connect(self.db_yolu)
 
     def _baglantiyi_kapat(self, baglanti):
         """Dosya bağlantısını kapatır; bellek bağlantısını açık bırakır."""
@@ -89,21 +86,26 @@ class Veritabani:
 
     def toplu_kayit_ekle(self, karadelikler):
         """Kayıtları ekler ve gerçekten eklenen kayıt sayısını döndürür."""
-        degerler = [item.kayit_degerleri() for item in karadelikler]
+        degerler = []
+        for item in karadelikler:
+            degerler.append(item.kayit_degerleri())
         if not degerler:
             return 0
         baglanti = self._baglanti_ac()
+        eklenen = 0
         try:
             with baglanti:
-                imlec = baglanti.executemany(
-                    """
-                    INSERT OR IGNORE INTO karadelikler
-                        (isim, kutle_gunes, uzaklik_isik_yili, galaksi)
-                    VALUES (?, ?, ?, ?)
-                    """,
-                    degerler,
-                )
-                return imlec.rowcount
+                for kayit in degerler:
+                    imlec = baglanti.execute(
+                        """
+                        INSERT OR IGNORE INTO karadelikler
+                            (isim, kutle_gunes, uzaklik_isik_yili, galaksi)
+                        VALUES (?, ?, ?, ?)
+                        """,
+                        kayit,
+                    )
+                    eklenen += imlec.rowcount
+                return eklenen
         finally:
             self._baglantiyi_kapat(baglanti)
 
@@ -121,10 +123,7 @@ class Veritabani:
                 ).fetchall()
         finally:
             self._baglantiyi_kapat(baglanti)
-        return [
-            Karadelik(
-                satir["isim"], satir["kutle_gunes"],
-                satir["uzaklik_isik_yili"], satir["galaksi"],
-            )
-            for satir in satirlar
-        ]
+        karadelikler = []
+        for isim, kutle, uzaklik, galaksi in satirlar:
+            karadelikler.append(Karadelik(isim, kutle, uzaklik, galaksi))
+        return karadelikler

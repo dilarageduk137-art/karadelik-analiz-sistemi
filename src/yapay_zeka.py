@@ -94,3 +94,16 @@ def dogruluk_testi(veriler, k=3):
         "yuzde": dogru_sayisi * 100 / len(veriler),
         "tahminler": tahminler,
     }
+
+
+def en_sik_tur_dogrulugu(veriler):
+    """Hep en sık görülen türü söyleyen basit tahminin doğru sayısını verir."""
+    sayilar = {}
+    for karadelik in veriler:
+        tur = karadelik.tur_belirle()
+        sayilar[tur] = sayilar.get(tur, 0) + 1
+    en_cok = 0
+    for sayi in sayilar.values():
+        if sayi > en_cok:
+            en_cok = sayi
+    return en_cok

@@ -16,7 +16,7 @@ from .veri_islemleri import (
     tekrar_var_mi,
 )
 from .veritabani import Veritabani
-from .yapay_zeka import dogruluk_testi
+from .yapay_zeka import dogruluk_testi, en_sik_tur_dogrulugu
 
 
 def _verileri_birlestir(csv_verileri, db_verileri):
@@ -208,6 +208,12 @@ def _knn_testi(veriler):
                 f"(gerçek: {tahmin['gercek_tur']}, "
                 f"model: {tahmin['tahmin']})"
             )
+    basit = en_sik_tur_dogrulugu(veriler)
+    print(
+        "Karşılaştırma: hep en sık türü söyleyen basit tahmin "
+        f"{basit}/{sonuc['toplam']} "
+        f"(%{sayi_yaz(basit * 100 / sonuc['toplam'], 1)}) doğru."
+    )
     print("Test, her kaydı sırayla eğitim listesinden çıkararak yapılır.")
 
 

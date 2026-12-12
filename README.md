@@ -79,6 +79,7 @@ Tür dağılımı:
 Seçimin [0-8]: 7
 k-NN doğruluğu: 23/24 (%95,8)
   Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
+Karşılaştırma: hep en sık türü söyleyen basit tahmin 11/24 (%45,8) doğru.
 ~~~
 
 ## Belgeler

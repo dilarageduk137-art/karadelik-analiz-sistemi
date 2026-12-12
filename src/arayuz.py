@@ -1,5 +1,6 @@
 """Karadelik Analiz Sistemi'nin konsol menüsü."""
 
+import csv
 import os
 import sqlite3
 
@@ -188,6 +189,15 @@ def _yeni_karadelik_ekle(veriler, veritabani):
         print("Bu kayıt veritabanında zaten bulunuyor.")
         return
     veriler.append(karadelik)
+
+    # Yeni kayıt CSV dosyasına da eklensin, sonraki açılışta kaybolmasın
+    try:
+        with open(VARSAYILAN_CSV, "a", newline="", encoding="utf-8") as dosya:
+            yazici = csv.writer(dosya)
+            yazici.writerow(karadelik.kayit_degerleri())
+    except OSError as hata:
+        print(f"Kayıt veritabanına yazıldı ama CSV'ye eklenemedi: {hata}")
+
     print(f"'{karadelik.isim}' kaydedildi. Türü: {karadelik.tur_belirle()}.")
 
 

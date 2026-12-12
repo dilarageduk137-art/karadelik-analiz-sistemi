@@ -28,10 +28,20 @@ Bu belge, `data/karadelikler.csv` dosyasındaki **34 geçerli kaydın** kütle v
 | Gaia BH2 | 8,9 | 3.800 | [El-Badry ve ark. (2023)](https://arxiv.org/abs/2302.07880) eşlikçinin kütlesini 8,9 ± 0,3 Güneş kütlesi ve uzaklığı 1,16 kpc verir; [ESA](https://www.esa.int/media/gaia-discovers-a-unique-black-hole-en-364056) bunu yaklaşık 3.800 ışık yılı olarak açıklar. |
 | VFTS 243 | 10,0 | 163.000 | [Shenar ve ark. (2022)](https://arxiv.org/abs/2207.07675) Büyük Macellan Bulutu'ndaki sistem için yaklaşık 10,1 ± 2,0 Güneş kütleli kompakt cisim bildirir. Uzaklık, [NASA'nın LMC için verdiği yaklaşık değerdir](https://science.nasa.gov/universe/glossary/). |
 | RGG 118 | 50.000 | 326.000.000 | [Baldassare ve ark. (2015)](https://iopscience.iop.org/article/10.1088/2041-8205/809/1/L14) yaklaşık 50.000 Güneş kütlesi ve 100 Mpc benimsenen uzaklık kullanır; kütle aralığı yaklaşık 27.000–62.000'dir. 100 Mpc, yaklaşık 326 milyon ışık yılıdır. |
+| Swift J1753.5-0127 | 8,8 | 12.700 | [Yanes-Rizo ve ark. (2025)](https://arxiv.org/abs/2501.12463) kütleyi 8,8 ± 1,3 Güneş kütlesi, uzaklığı 3,9 ± 0,7 kpc olarak verir. |
+| XTE J1650-500 | 5,1 | 8.500 | Kütle tartışmalıdır: [Orosz ve ark. (2004)](https://arxiv.org/abs/astro-ph/0404343) yaklaşık 7,3 Güneş kütlesi üst sınırı verir; CSV, [Slaný ve Stuchlík (2008)](https://arxiv.org/abs/0810.0237) modelinden gelen 5,1 tahminini kullanır. Uzaklık 2,6 ± 0,7 kpc'dir ([BlackCAT](https://www.sc.eso.org/~jcorral/BlackCAT/info.php?id=33)). |
+| GRO J0422+32 | 3,97 | 8.100 | [Gelino ve Harrison (2003)](https://arxiv.org/abs/astro-ph/0308490) 3,97 ± 0,95 Güneş kütlesi ve 2,49 ± 0,30 kpc verir; bilinen en hafif karadelik adaylarındandır, [daha yeni bir çalışma](https://arxiv.org/abs/2406.05208) 6,5 ± 2,9 bulur. |
+| 4U 1543-47 | 9,4 | 24.500 | Kütle 9,4 ± 1,0 Güneş kütlesi, uzaklık 7,5 ± 0,5 kpc'dir (Orosz ve ark. 2002; özet: [arXiv:2403.02874](https://arxiv.org/abs/2403.02874)). |
+| H1743-322 | 11,2 | 27.700 | Dinamik kütle ölçümü yoktur; [Molla ve ark. (2017)](https://arxiv.org/abs/1611.01266) X-ışını modeliyle yaklaşık 11,2 Güneş kütlesi tahmin eder. Uzaklık 8,5 ± 0,8 kpc'dir ([Steiner ve ark. 2012](https://arxiv.org/abs/1111.2388)). |
+| GRS 1009-45 | 4,4 | 12.400 | Filippenko ve ark. (1999) yaklaşık 4,4 Güneş kütlesi bulur ([özet](https://arxiv.org/abs/astro-ph/0307307)); başka çalışmalar 8,5'e kadar değer verir. Uzaklık 3,8 ± 0,3 kpc'dir ([BlackCAT](https://www.sc.eso.org/~jcorral/BlackCAT/info.php?id=19)). |
+| XTE J1550-564 | 9,1 | 14.300 | [Orosz ve ark. (2011)](https://arxiv.org/abs/1101.2499) 9,10 ± 0,61 Güneş kütlesi ve 4,38 kpc uzaklık bulur. |
+| XTE J1859+226 | 7,8 | 40.800 | [Yanes-Rizo ve ark. (2022)](https://arxiv.org/abs/2209.10395) 7,8 ± 1,9 Güneş kütlesi bulur; uzaklık 12,5 ± 1,5 kpc'dir ([BlackCAT](https://www.sc.eso.org/~jcorral/BlackCAT/info.php?id=31)). |
+| MAXI J1820+070 | 8,5 | 9.650 | [Atri ve ark. (2020)](https://arxiv.org/abs/1912.04525) radyo paralaksıyla 2,96 ± 0,33 kpc uzaklık ölçer; [Torres ve ark. (2020)](https://arxiv.org/abs/2003.02360) bu eğimle yaklaşık 8,5 Güneş kütlesi bulur. |
+| MAXI J1535-571 | 10,4 | 13.400 | [Chauhan ve ark. (2019)](https://arxiv.org/abs/1905.08497) uzaklığı yaklaşık 4,1 kpc bulur; 10,4 ± 0,6 Güneş kütlesi Sridhar ve ark. (2019) model tahminidir, dinamik ölçüm değildir. |
 
 ## Veri yorumu
 
 - CSV'deki ondalık ve büyük tam sayı gösterimleri, kaynaklardaki belirsizlikleri ortadan kaldırmaz. M82 X-1, Omega Centauri, HLX-1, Holmberg 15A* ve TON 618 için kütle özellikle model/yorum bağımlıdır.
 - Uzaklıklar çoğunlukla kaynak sistemin veya ev sahibi galaksinin Dünya'ya yaklaşık uzaklığıdır; olay ufkuna olan uzaklık değildir. Uzak galaksilerde kullanılan kozmolojik uzaklık tanımı ayrıca önem taşır.
 - Kaynaklarda geçen **kpc** değerleri yaklaşık `1 kpc = 3.261,56 ışık yılı`, **Mpc** değerleri yaklaşık `1 Mpc = 3.261.560 ışık yılı` dönüşümüyle CSV'ye aktarılmıştır.
-- CSV'nin sonundaki 7 boş, geçersiz veya tekrarlı satır kasıtlı doğrulama örnekleridir; tabloda yer alan 24 geçerli bilimsel kayıt sayısına dahil değildir.
+- CSV'nin 26–32. satırlarındaki 7 boş, geçersiz veya tekrarlı satır kasıtlı doğrulama örnekleridir; tablodaki 34 geçerli bilimsel kayda dahil değildir. Son 10 kayıt (33–42. satırlar) bu örneklerden sonra eklenmiştir.

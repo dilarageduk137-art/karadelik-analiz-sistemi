@@ -22,7 +22,9 @@ from .yapay_zeka import dogruluk_testi
 def _verileri_birlestir(csv_verileri, db_verileri):
     """CSV ve veritabanını ada göre birleştirip tekrarı önler."""
     birlesik = list(csv_verileri)
-    isimler = {item.isim.casefold() for item in birlesik}
+    isimler = set()
+    for item in birlesik:
+        isimler.add(item.isim.casefold())
     for item in db_verileri:
         if item.isim.casefold() not in isimler:
             birlesik.append(item)
@@ -229,7 +231,8 @@ def _rapor_disa_aktar(veriler, hatalar):
     satirlar.extend([
         "", "Kayıt tablosu:", tablo_olustur(veriler), "", "CSV hataları:",
     ])
-    satirlar.extend(f"  {hata}" for hata in hatalar)
+    for hata in hatalar:
+        satirlar.append(f"  {hata}")
 
     try:
         with open(rapor_yolu, "w", encoding="utf-8") as dosya:
@@ -263,20 +266,32 @@ def _verileri_yukle():
     return veriler, hatalar, veritabani
 
 
+def _secenegi_calistir(secim, veriler, hatalar, veritabani):
+    """Menüde seçilen işlemi çalıştırır; geçersiz seçimde False döndürür."""
+    if secim == "1":
+        _listele(veriler)
+    elif secim == "2":
+        _sirala(veriler)
+    elif secim == "3":
+        _ara_ve_filtrele(veriler)
+    elif secim == "4":
+        _istatistik_yaz(veriler)
+    elif secim == "5":
+        _yaklasma_simulasyonu(veriler)
+    elif secim == "6":
+        _yeni_karadelik_ekle(veriler, veritabani)
+    elif secim == "7":
+        _knn_testi(veriler)
+    elif secim == "8":
+        _rapor_disa_aktar(veriler, hatalar)
+    else:
+        return False
+    return True
+
+
 def arayuzu_baslat():
     """CSV ve SQLite verilerini birleştirerek 1-8 menüsünü başlatır."""
     veriler, hatalar, veritabani = _verileri_yukle()
-    secenekler = {
-        "1": lambda: _listele(veriler),
-        "2": lambda: _sirala(veriler),
-        "3": lambda: _ara_ve_filtrele(veriler),
-        "4": lambda: _istatistik_yaz(veriler),
-        "5": lambda: _yaklasma_simulasyonu(veriler),
-        "6": lambda: _yeni_karadelik_ekle(veriler, veritabani),
-        "7": lambda: _knn_testi(veriler),
-        "8": lambda: _rapor_disa_aktar(veriler, hatalar),
-    }
-
     while True:
         _menu_goster(len(veriler), len(hatalar))
         try:
@@ -287,11 +302,10 @@ def arayuzu_baslat():
         if secim == "0":
             print("Program sonlandırıldı.")
             return
-        eylem = secenekler.get(secim)
-        if eylem is None:
-            print("Geçersiz seçim. 0-8 arasında bir değer gir.")
-            continue
         try:
-            eylem()
+            gecerli = _secenegi_calistir(secim, veriler, hatalar, veritabani)
         except (OSError, ValueError, sqlite3.Error) as hata:
             print(f"İşlem tamamlanamadı: {hata}")
+            continue
+        if not gecerli:
+            print("Geçersiz seçim. 0-8 arasında bir değer gir.")

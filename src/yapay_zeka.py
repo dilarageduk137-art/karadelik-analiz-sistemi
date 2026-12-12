@@ -7,18 +7,26 @@ from .karadelik import Karadelik
 
 def _kutle_al(ornek):
     """Karadelik nesnesinden veya sayısal girdiden pozitif kütle alır."""
-    deger = ornek.kutle_gunes if isinstance(ornek, Karadelik) else ornek
+    if isinstance(ornek, Karadelik):
+        deger = ornek.kutle_gunes
+    else:
+        deger = ornek
     try:
         kutle = float(deger)
     except (TypeError, ValueError):
         raise ValueError(
             "Tahmin için pozitif bir kütle girilmelidir."
-        ) from None
+        )
     if not math.isfinite(kutle) or kutle <= 0:
         raise ValueError(
             "Tahmin için pozitif ve sonlu bir kütle girilmelidir."
         )
     return kutle
+
+
+def _uzakligi_al(komsu):
+    """Komşu demetinden uzaklığı döndürür; sıralama buna göre yapılır."""
+    return komsu[0]
 
 
 def tahmin_et(ornek, egitim_verileri, k=3):
@@ -35,14 +43,17 @@ def tahmin_et(ornek, egitim_verileri, k=3):
             math.log10(ornek_kutlesi) - math.log10(karadelik.kutle_gunes)
         )
         komsular.append((uzaklik, karadelik.tur_belirle()))
-    komsular.sort(key=lambda oge: oge[0])
-    secilenler = komsular[:min(k, len(komsular))]
+    komsular.sort(key=_uzakligi_al)
+    secilenler = komsular[:k]
 
     oylar = {}
     for _, tur in secilenler:
         oylar[tur] = oylar.get(tur, 0) + 1
     en_yuksek_oy = max(oylar.values())
-    esit_turlar = {tur for tur, oy in oylar.items() if oy == en_yuksek_oy}
+    esit_turlar = []
+    for tur, oy in oylar.items():
+        if oy == en_yuksek_oy:
+            esit_turlar.append(tur)
 
     # Eşitlikte en yakın komşunun türü sonucu belirler.
     for _, tur in secilenler:

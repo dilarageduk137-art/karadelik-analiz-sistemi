@@ -4,35 +4,53 @@
 <meta charset="utf-8">
 <title>Karadelik Analiz Sistemi – Proje Raporu</title>
 <style>
-@page { size: A4; margin: 2.5cm 2.5cm 2.3cm; }
-html { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.36; color: #1d2433; }
+@page { size: A4; margin: 2.2cm 2.2cm 2.2cm; }
+html { font-family: "Segoe UI", "Calibri", "Carlito", "Arial", sans-serif; font-size: 11pt; line-height: 1.42; color: #1e2a38; }
 body { margin: 0; }
 .sayfa { break-after: page; }
 .sayfa:last-child { break-after: auto; }
-.ust-bilgi { font-size: 11pt; color: #5a6272; letter-spacing: 0.2pt; }
-h1 { font-size: 24pt; line-height: 1.1; margin: 10pt 0 3pt; color: #141a26; }
-.alt-baslik { font-size: 12pt; color: #444c5c; margin-bottom: 6pt; }
-.cizgi { height: 3pt; width: 60pt; background: #c98a2e; margin: 8pt 0 4pt; }
-h2 { font-size: 13.5pt; margin: 11pt 0 5pt; color: #141a26; border-bottom: 1.2pt solid #c98a2e; padding-bottom: 2pt; }
-h3 { font-size: 11pt; margin: 8pt 0 3pt; color: #141a26; }
-p { margin: 0 0 4pt; text-align: justify; }
-ul, ol { margin: 0 0 5pt; padding-left: 17pt; }
-li { margin-bottom: 2.5pt; }
-table { width: 100%; border-collapse: collapse; margin: 3pt 0 7pt; }
-th, td { border: 0.75pt solid #c9c2b2; padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
-th { background: #f2e6cc; }
-td.etiket { width: 28%; font-weight: bold; background: #faf6ee; }
-code, .kod { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 9.5pt; }
-pre.sozde { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 10pt; line-height: 1.25; background: #f6f3ec; border: 0.75pt solid #d8d0be; border-radius: 4pt; padding: 7pt 9pt; margin: 3pt 0 6pt; white-space: pre; }
-pre.terminal { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 8.6pt; line-height: 1.28; background: #141a26; color: #e6e9ef; border-radius: 4pt; padding: 7pt 9pt; margin: 3pt 0 2pt; white-space: pre; }
-pre.terminal .g { color: #f2c57c; }
-.sekil { text-align: center; margin: 4pt 0 2pt; }
+
+/* Üst bilgi */
+.ust-bilgi { font-size: 9.5pt; color: #5b6b7c; letter-spacing: 0.3pt; text-transform: uppercase; margin-bottom: 2pt; }
+.kapak-cizgi { height: 4pt; width: 70pt; background: #1d4ed8; margin: 10pt 0 14pt; border-radius: 2pt; }
+
+/* Başlık */
+h1 { font-size: 26pt; line-height: 1.12; margin: 4pt 0 6pt; color: #0f172a; font-weight: 800; letter-spacing: -0.5pt; }
+.alt-baslik { font-size: 11.5pt; color: #475569; margin-bottom: 16pt; font-weight: 400; }
+
+/* Bölüm başlıkları */
+h2 { font-size: 14pt; margin: 16pt 0 8pt; color: #0f172a; font-weight: 700; padding-left: 10pt; border-left: 4pt solid #1d4ed8; }
+h3 { font-size: 11pt; margin: 10pt 0 4pt; color: #1d4ed8; font-weight: 600; }
+
+p { margin: 0 0 5pt; text-align: justify; }
+strong { color: #0f172a; }
+
+ul, ol { margin: 0 0 6pt; padding-left: 20pt; }
+li { margin-bottom: 3pt; }
+
+/* Tablolar */
+table { width: 100%; border-collapse: collapse; margin: 5pt 0 10pt; font-size: 10pt; }
+th, td { border: 0.75pt solid #cbd5e1; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+th { background: #1d4ed8; color: #ffffff; font-weight: 600; text-align: left; }
+tr:nth-child(even) td { background: #f8fafc; }
+td.etiket { width: 30%; font-weight: 600; background: #eff6ff; color: #0f172a; }
+
+/* Kod blokları */
+code, .kod { font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 9pt; color: #0f172a; }
+pre.sozde { font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 9.5pt; line-height: 1.3; background: #f1f5f9; border: 0.75pt solid #cbd5e1; border-left: 4pt solid #1d4ed8; border-radius: 4pt; padding: 8pt 10pt; margin: 5pt 0 8pt; white-space: pre; }
+pre.terminal { font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 8.6pt; line-height: 1.3; background: #0f172a; color: #e2e8f0; border-radius: 4pt; padding: 8pt 10pt; margin: 5pt 0 8pt; white-space: pre; }
+pre.terminal .g { color: #fbbf24; }
+
+/* Şekiller */
+.sekil { text-align: center; margin: 6pt 0 3pt; }
 .sekil svg { display: block; margin: 0 auto; }
-.altyazi { font-size: 10pt; color: #5a6272; text-align: center; margin: 2pt 0 6pt; }
-.not { font-size: 10.5pt; color: #444c5c; }
+.altyazi { font-size: 9pt; color: #64748b; text-align: center; margin: 3pt 0 8pt; font-style: italic; }
+.not { font-size: 9.5pt; color: #64748b; }
+
+/* Ekran görünümü */
 @media screen {
-  body { background: #e8e6e1; padding: 24px 0; }
-  .sayfa { background: #ffffff; width: 21cm; min-height: 29.7cm; box-sizing: border-box; padding: 2.5cm; margin: 0 auto 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+  body { background: #f1f5f9; padding: 24px 0; }
+  .sayfa { background: #ffffff; width: 21cm; min-height: 29.7cm; box-sizing: border-box; padding: 2.2cm; margin: 0 auto 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
 }
 </style>
 </head>
@@ -41,7 +59,7 @@ pre.terminal .g { color: #f2c57c; }
 <div class="sayfa">
 <div class="ust-bilgi">Kastamonu Üniversitesi · Tosya Meslek Yüksekokulu · Yapay Zekâ Operatörlüğü Programı</div>
 <div class="ust-bilgi">Programlama 1 · Dönem Sonu Proje Raporu</div>
-<div class="cizgi"></div>
+<div class="kapak-cizgi"></div>
 <h1>Karadelik Analiz Sistemi</h1>
 <div class="alt-baslik">Karadelik verisini doğrulayan, olay ufkunu hesaplayan, SQLite’ta saklayan ve türünü k-NN ile tahmin eden Python konsol uygulaması</div>
 
@@ -56,12 +74,12 @@ pre.terminal .g { color: #f2c57c; }
 </table>
 
 <h2>2. Problem Tanımı</h2>
-<p><b>Problem.</b> Karadeliklerin kütle ve uzaklık bilgileri NASA, ESA ve bilimsel makalelerde farklı birimlerle (kpc, Mpc, ışık yılı) ve dağınık biçimde verilir. Bu değerler bir tabloya derlendiğinde eksik, hatalı ya da tekrarlanan satırlar oluşabilir. Olay ufku yarıçapını bulmak için kütlenin kilograma çevrilip Rs = 2GM/c² formülüne konması gerekir; kütleler 10³¹ ile 10⁴¹ kg arasında olduğundan elle hesap hataya çok açıktır.</p>
-<p><b>Kimi ilgilendiriyor?</b> Karadelikleri derste karşılaştırmak isteyen fizik ve astronomi öğretmenlerini, öğrencileri ve bilim meraklılarını.</p>
-<p><b>Neden sorun?</b> Tek bir hatalı satır ya da birim hatası bütün karşılaştırmayı bozar. En hafif (6,3) ve en ağır (40,7 milyar Güneş kütlesi) karadelik arasında 6 milyar kattan fazla fark olduğundan ölçeği sezmek de zordur.</p>
-<p><b>Amaç.</b> Karadelik verisini CSV dosyasından okuyup doğrulayan, her karadeliğin olay ufkunu hesaplayıp türünü belirleyen, kayıtları SQLite veritabanında saklayan ve türü k-en yakın komşu (k-NN) modeliyle tahmin edip doğruluğunu ölçen bir Python konsol uygulaması geliştirmek.</p>
-<p><b>Kapsam.</b> Program CSV okuma ve doğrulama, listeleme, Selection Sort ile sıralama, arama ve filtreleme, istatistik (ortalama, medyan, tür dağılımı), olay ufkuna yaklaşma simülasyonu, yeni kayıt ekleme, k-NN doğruluk testi ve metin raporu işlemlerini yapar. 1000 satır sınırı nedeniyle dönen (Kerr) karadelikler, grafik arayüz ve internetten canlı veri çekme kapsam dışında bırakılmıştır. Veri değerlerinin kaynakları docs/VERI_KAYNAKLARI.md dosyasındadır.</p>
-<p><b>Yenilik.</b> Projeyi benzer örneklerden ayıran özellikler:</p>
+<p><strong>Problem.</strong> Karadeliklerin kütle ve uzaklık bilgileri NASA, ESA ve bilimsel makalelerde farklı birimlerle (kpc, Mpc, ışık yılı) ve dağınık biçimde verilir. Bu değerler bir tabloya derlendiğinde eksik, hatalı ya da tekrarlanan satırlar oluşabilir. Olay ufku yarıçapını bulmak için kütlenin kilograma çevrilip <em>Rs = 2GM / c²</em> formülüne konması gerekir; kütleler 10³¹ ile 10⁴¹ kg arasında olduğundan elle hesap hataya çok açıktır.</p>
+<p><strong>Kimi ilgilendiriyor?</strong> Karadelikleri derste karşılaştırmak isteyen fizik ve astronomi öğretmenlerini, öğrencileri ve bilim meraklılarını.</p>
+<p><strong>Neden sorun?</strong> Tek bir hatalı satır ya da birim hatası bütün karşılaştırmayı bozar. En hafif (6,3) ve en ağır (40,7 milyar Güneş kütlesi) karadelik arasında 6 milyar kattan fazla fark olduğundan ölçeği sezmek de zordur.</p>
+<p><strong>Amaç.</strong> Karadelik verisini CSV dosyasından okuyup doğrulayan, her karadeliğin olay ufkunu hesaplayıp türünü belirleyen, kayıtları SQLite veritabanında saklayan ve türü k-en yakın komşu (k-NN) modeliyle tahmin edip doğruluğunu ölçen bir Python konsol uygulaması geliştirmek.</p>
+<p><strong>Kapsam.</strong> Program CSV okuma ve doğrulama, listeleme, Selection Sort ile sıralama, arama ve filtreleme, istatistik (ortalama, medyan, tür dağılımı), olay ufkuna yaklaşma simülasyonu, yeni kayıt ekleme, k-NN doğruluk testi ve metin raporu işlemlerini yapar. 1000 satır sınırı nedeniyle dönen (Kerr) karadelikler, grafik arayüz ve internetten canlı veri çekme kapsam dışında bırakılmıştır. Veri değerlerinin kaynakları docs/VERI_KAYNAKLARI.md dosyasındadır.</p>
+<p><strong>Yenilik.</strong> Projeyi benzer örneklerden ayıran özellikler:</p>
 <ul>
 <li>Hatalı satırlar satır numarası ve nedeniyle raporlanır; program durmaz.</li>
 <li>Kütleler çok çarpık dağıldığı için ortalamanın yanında medyan da hesaplanır (ortalama 4,6 milyar, medyan 4.307,5 Güneş kütlesi).</li>
@@ -74,24 +92,24 @@ pre.terminal .g { color: #f2c57c; }
 <h2>3. Kullanılan Teknolojiler</h2>
 <table>
 <tr><th style="width:28%">Teknoloji</th><th>Projede ne için kullanıldı</th></tr>
-<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; csv (CSV okuma), sqlite3 (veritabanı), math (log10, isfinite) ve os (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 903 satırdır (sınır 1000).</td></tr>
-<tr><td>Arayüz: konsol menüsü</td><td>input ve print ile 0–8 menüsü, girdi doğrulama ve sonuçların gösterimi (arayuz.py).</td></tr>
-<tr><td>Veritabanı: SQLite</td><td>Kayıtları karadelikler.db dosyasında saklama, ekleme ve okuma (veritabani.py).</td></tr>
-<tr><td>Yapay zekâ modeli: k-NN</td><td>Kütleye göre tür tahmini ve leave-one-out doğruluk testi; kütüphane kullanmadan yazıldı (yapay_zeka.py).</td></tr>
+<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 913 satırdır (sınır 1000).</td></tr>
+<tr><td>Arayüz: konsol menüsü</td><td><em>input</em> ve <em>print</em> ile 0–8 menüsü, girdi doğrulama ve sonuçların gösterimi (<em>arayuz.py</em>).</td></tr>
+<tr><td>Veritabanı: SQLite</td><td>Kayıtları <em>karadelikler.db</em> dosyasında saklama, ekleme ve okuma (<em>veritabani.py</em>).</td></tr>
+<tr><td>Yapay zekâ modeli: k-NN</td><td>Kütleye göre tür tahmini ve leave-one-out doğruluk testi; kütüphane kullanmadan yazıldı (<em>yapay_zeka.py</em>).</td></tr>
 <tr><td>Geliştirme araçları</td><td>Visual Studio Code (IDE), Git ve GitHub Desktop (sürüm kontrolü), pycodestyle (PEP 8 denetimi).</td></tr>
 <tr><td>Yapay zekâ araçları (yönerge md. 9)</td><td>ChatGPT ve Claude; kod yazımı ve incelemesi, rapor ve sunum hazırlığında yardımcı araç olarak kullanıldı. Kod, bütün menü seçenekleri çalıştırılarak test edildi.</td></tr>
 </table>
 
 <h2>4. Algoritma Tanımı</h2>
-<p><b>Girdi:</b> data/karadelikler.csv (isim, kutle_gunes, uzaklik_isik_yili, galaksi) ve kullanıcının menü seçimleri. <b>Çıktı:</b> ekrandaki tablolar ve sonuçlar, karadelikler.db veritabanı ve data/analiz_raporu.txt dosyası.</p>
+<p><strong>Girdi:</strong> <em>data/karadelikler.csv</em> (<em>isim, kutle_gunes, uzaklik_isik_yili, galaksi</em>) ve kullanıcının menü seçimleri. <strong>Çıktı:</strong> ekrandaki tablolar ve sonuçlar, <em>karadelikler.db</em> veritabanı ve <em>data/analiz_raporu.txt</em> dosyası.</p>
 <ol>
-<li>main.py programı başlatır; Ctrl+C’ye basılırsa program hata yığını göstermeden kapanır.</li>
+<li><em>main.py</em> programı başlatır; Ctrl+C’ye basılırsa program hata yığını göstermeden kapanır.</li>
 <li>CSV dosyası UTF-8 olarak açılır ve başlık satırı kontrol edilir.</li>
-<li>Her satırdan bir Karadelik nesnesi oluşturulmaya çalışılır. Sütun sayısı 4 değilse, ad boşsa, kütle ya da uzaklık sonlu ve pozitif bir sayı değilse, kütle 10¹² Güneş kütlesini aşıyorsa ya da ad tekrar ediyorsa satır, numarası ve nedeniyle hata listesine eklenir; döngü sonraki satıra geçer.</li>
-<li>Geçerli nesnede kütle kilograma çevrilir ve olay ufku Rs = 2GM/c² ile km olarak saklanır. Tür kütleden belirlenir: Yıldızsal &lt; 100 ≤ Orta Kütleli &lt; 100.000 ≤ Süper Kütleli.</li>
-<li>Kayıtlar SQLite’a INSERT OR IGNORE ile eklenir ve veritabanındakilerle birleştirilir; veritabanı açılamazsa yalnızca CSV kullanılır.</li>
+<li>Her satırdan bir <em>Karadelik</em> nesnesi oluşturulmaya çalışılır. Sütun sayısı 4 değilse, ad boşsa, kütle ya da uzaklık sonlu ve pozitif bir sayı değilse, kütle 10¹² Güneş kütlesini aşıyorsa ya da ad tekrar ediyorsa satır, numarası ve nedeniyle hata listesine eklenir; döngü sonraki satıra geçer.</li>
+<li>Geçerli nesnede kütle kilograma çevrilir ve olay ufku <em>Rs = 2GM / c²</em> ile km olarak saklanır. Tür kütleden belirlenir: Yıldızsal &lt; 100 ≤ Orta Kütleli &lt; 100.000 ≤ Süper Kütleli.</li>
+<li>Kayıtlar SQLite’a <em>INSERT OR IGNORE</em> ile eklenir ve veritabanındakilerle birleştirilir; veritabanı açılamazsa yalnızca CSV kullanılır.</li>
 <li>Hatalar ekrana yazılır ve menü gösterilir. 0 girilene kadar seçilen işlem (1–8) yapılır; geçersiz seçimde uyarı verilir.</li>
-<li>k-NN: Uzaklık |log10(m₁) − log10(m₂)| olarak hesaplanır; en yakın 3 komşunun çoğunluk türü seçilir, eşitlikte en yakın komşunun türü kullanılır. Doğruluk, her kaydın sırayla eğitimden çıkarıldığı leave-one-out yöntemiyle ölçülür.</li>
+<li><em>k-NN</em>: Uzaklık <em>|log10(m₁) − log10(m₂)|</em> olarak hesaplanır; en yakın 3 komşunun çoğunluk türü seçilir, eşitlikte en yakın komşunun türü kullanılır. Doğruluk, her kaydın sırayla eğitimden çıkarıldığı leave-one-out yöntemiyle ölçülür.</li>
 </ol>
 </div>
 
@@ -119,11 +137,11 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 
 <h2>6. Akış Diyagramı</h2>
 <div class="sekil">
-<svg width="400pt" height="328pt" viewBox="0 0 820 672" font-family="Carlito, Calibri, Arial, sans-serif" font-size="15" fill="#141a26">
+<svg width="400pt" height="328pt" viewBox="0 0 820 672" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="15" fill="#1e2a38">
 <defs>
-<marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#141a26"/></marker>
+<marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a38"/></marker>
 </defs>
-<g stroke="#141a26" stroke-width="1.6" fill="none">
+<g stroke="#1e2a38" stroke-width="1.6" fill="none">
 <line x1="200" y1="48" x2="200" y2="76" marker-end="url(#ok)"/>
 <line x1="200" y1="128" x2="200" y2="168" marker-end="url(#ok)"/>
 <line x1="325" y1="210" x2="373" y2="210" marker-end="url(#ok)"/>
@@ -142,23 +160,23 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 <polyline points="725,520 725,420 204,420" marker-end="url(#ok)"/>
 <polyline points="605,642 805,642 805,420 725,420"/>
 </g>
-<circle cx="200" cy="150" r="4" fill="#141a26"/>
-<circle cx="200" cy="420" r="4" fill="#141a26"/>
-<g stroke="#141a26" stroke-width="1.6">
-<rect x="125" y="8" width="150" height="40" rx="20" fill="#f2c57c"/>
-<polygon points="95,78 325,78 305,128 75,128" fill="#e9eef6"/>
-<polygon points="200,170 325,210 200,250 75,210" fill="#fcefd9"/>
-<polygon points="500,170 625,210 500,250 375,210" fill="#fcefd9"/>
-<rect x="360" y="80" width="280" height="50" fill="#fbf9f4"/>
-<rect x="670" y="180" width="140" height="60" fill="#fbf9f4"/>
-<rect x="70" y="280" width="260" height="50" fill="#fbf9f4"/>
-<polygon points="95,355 325,355 305,400 75,400" fill="#e9eef6"/>
-<polygon points="95,440 325,440 305,485 75,485" fill="#e9eef6"/>
-<polygon points="200,510 310,550 200,590 90,550" fill="#fcefd9"/>
-<rect x="125" y="620" width="150" height="40" rx="20" fill="#f2c57c"/>
-<polygon points="500,510 625,550 500,590 375,550" fill="#fcefd9"/>
-<rect x="660" y="520" width="130" height="60" fill="#fbf9f4"/>
-<polygon points="405,620 615,620 595,665 385,665" fill="#e9eef6"/>
+<circle cx="200" cy="150" r="4" fill="#1e2a38"/>
+<circle cx="200" cy="420" r="4" fill="#1e2a38"/>
+<g stroke="#1e2a38" stroke-width="1.6">
+<rect x="125" y="8" width="150" height="40" rx="20" fill="#dbeafe"/>
+<polygon points="95,78 325,78 305,128 75,128" fill="#eef2ff"/>
+<polygon points="200,170 325,210 200,250 75,210" fill="#eff6ff"/>
+<polygon points="500,170 625,210 500,250 375,210" fill="#eff6ff"/>
+<rect x="360" y="80" width="280" height="50" fill="#f8fafc"/>
+<rect x="670" y="180" width="140" height="60" fill="#f8fafc"/>
+<rect x="70" y="280" width="260" height="50" fill="#f8fafc"/>
+<polygon points="95,355 325,355 305,400 75,400" fill="#eef2ff"/>
+<polygon points="95,440 325,440 305,485 75,485" fill="#eef2ff"/>
+<polygon points="200,510 310,550 200,590 90,550" fill="#eff6ff"/>
+<rect x="125" y="620" width="150" height="40" rx="20" fill="#dbeafe"/>
+<polygon points="500,510 625,550 500,590 375,550" fill="#eff6ff"/>
+<rect x="660" y="520" width="130" height="60" fill="#f8fafc"/>
+<polygon points="405,620 615,620 595,665 385,665" fill="#eef2ff"/>
 </g>
 <g text-anchor="middle">
 <text x="200" y="33" font-weight="bold">Başla</text>
@@ -187,7 +205,7 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 <text x="500" y="638">Geçersiz seçim</text>
 <text x="500" y="656">uyarısı</text>
 </g>
-<g font-size="13" fill="#5a6272">
+<g font-size="13" fill="#64748b">
 <text x="349" y="202" text-anchor="middle">Evet</text>
 <text x="508" y="156">Evet</text>
 <text x="647" y="202" text-anchor="middle">Hayır</text>
@@ -207,25 +225,25 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 <div class="sayfa">
 <h2>7. UML Sınıf Diyagramı</h2>
 <div class="sekil">
-<svg width="453pt" height="220pt" viewBox="0 0 640 310" font-family="Carlito, Calibri, Arial, sans-serif" font-size="14" fill="#141a26">
+<svg width="453pt" height="220pt" viewBox="0 0 640 310" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="14" fill="#1e2a38">
 <defs>
-<marker id="acik" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L11,6 L0,12" fill="none" stroke="#141a26" stroke-width="1.5"/></marker>
+<marker id="acik" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L11,6 L0,12" fill="none" stroke="#1e2a38" stroke-width="1.5"/></marker>
 </defs>
-<g stroke="#141a26" stroke-width="1.6">
-<rect x="10" y="10" width="280" height="288" fill="#fbf9f4"/>
-<rect x="10" y="10" width="280" height="44" fill="#f2c57c"/>
+<g stroke="#1e2a38" stroke-width="1.6">
+<rect x="10" y="10" width="280" height="288" fill="#f8fafc"/>
+<rect x="10" y="10" width="280" height="44" fill="#1d4ed8"/>
 <line x1="10" y1="186" x2="290" y2="186"/>
-<rect x="350" y="10" width="280" height="288" fill="#fbf9f4"/>
-<rect x="350" y="10" width="280" height="44" fill="#f2c57c"/>
+<rect x="350" y="10" width="280" height="288" fill="#f8fafc"/>
+<rect x="350" y="10" width="280" height="44" fill="#1d4ed8"/>
 <line x1="350" y1="126" x2="630" y2="126"/>
 </g>
-<line x1="350" y1="150" x2="292" y2="150" stroke="#141a26" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#acik)"/>
+<line x1="350" y1="150" x2="292" y2="150" stroke="#1e2a38" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#acik)"/>
 <g text-anchor="middle">
 <text x="150" y="28" font-size="12" font-style="italic">«sınıf»</text>
-<text x="150" y="47" font-size="16" font-weight="bold">Karadelik</text>
+<text x="150" y="47" font-size="16" font-weight="bold" fill="#ffffff">Karadelik</text>
 <text x="490" y="28" font-size="12" font-style="italic">«sınıf»</text>
-<text x="490" y="47" font-size="16" font-weight="bold">Veritabani</text>
-<text x="320" y="141" font-size="12" fill="#5a6272">«oluşturur»</text>
+<text x="490" y="47" font-size="16" font-weight="bold" fill="#ffffff">Veritabani</text>
+<text x="320" y="141" font-size="12" fill="#64748b">«oluşturur»</text>
 </g>
 <g>
 <text x="22" y="74">+ isim: str</text>
@@ -240,29 +258,29 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 <text x="22" y="266">+ olay_ufku_hesapla(): float</text>
 <text x="22" y="286">+ kayit_degerleri(): list</text>
 <text x="362" y="74">+ db_yolu: str</text>
-<text x="362" y="94" fill="#5a6272">- _memory_baglantisi</text>
-<text x="362" y="114" fill="#5a6272">- _memory_kapandi: bool</text>
+<text x="362" y="94" fill="#64748b">- _memory_baglantisi</text>
+<text x="362" y="114" fill="#64748b">- _memory_kapandi: bool</text>
 <text x="362" y="146">+ __init__(db_yolu)</text>
 <text x="362" y="166">+ tablo_olustur()</text>
 <text x="362" y="186">+ kayit_ekle(karadelik): bool</text>
 <text x="362" y="206">+ toplu_kayit_ekle(karadelikler): int</text>
 <text x="362" y="226">+ verileri_oku(): list</text>
 <text x="362" y="246">+ kapat()</text>
-<text x="362" y="266" fill="#5a6272">- _baglanti_ac()</text>
-<text x="362" y="286" fill="#5a6272">- _baglantiyi_kapat(baglanti)</text>
+<text x="362" y="266" fill="#64748b">- _baglanti_ac()</text>
+<text x="362" y="286" fill="#64748b">- _baglantiyi_kapat(baglanti)</text>
 </g>
 </svg>
 </div>
-<div class="altyazi">Şekil 2. Projedeki iki sınıf. Veritabani.verileri_oku() her satırdan bir Karadelik nesnesi oluşturur; kayit_ekle() bir Karadelik nesnesi alır. (+ dışarıdan kullanılan üye, - sınıf içi yardımcı)</div>
-<p>Karadelik sınıfı dört temel bilgiyi (isim, kütle, uzaklık, galaksi) tutar. Kurucu metot değerleri doğrular, kütleyi kilograma çevirir ve olay ufkunu bir kez hesaplayıp olay_ufku_km niteliğinde saklar; tür, tur_belirle() ile kütleden hesaplanır. Veritabani sınıfı SQLite bağlantısını yönetir. Diğer modüller fonksiyonlardan oluşur; bağımlılık tek yönlüdür:</p>
+<div class="altyazi">Şekil 2. Projedeki iki sınıf. <em>Veritabani.verileri_oku()</em> her satırdan bir <em>Karadelik</em> nesnesi oluşturur; <em>kayit_ekle()</em> bir <em>Karadelik</em> nesnesi alır. (+ dışarıdan kullanılan üye, − sınıf içi yardımcı)</div>
+<p><em>Karadelik</em> sınıfı dört temel bilgiyi (<em>isim</em>, <em>kütle</em>, <em>uzaklık</em>, <em>galaksi</em>) tutar. Kurucu metot değerleri doğrular, kütleyi kilograma çevirir ve olay ufkunu bir kez hesaplayıp <em>olay_ufku_km</em> niteliğinde saklar; tür, <em>tur_belirle()</em> ile kütleden hesaplanır. <em>Veritabani</em> sınıfı SQLite bağlantısını yönetir. Diğer modüller fonksiyonlardan oluşur; bağımlılık tek yönlüdür:</p>
 <table>
 <tr><th style="width:21%">Modül</th><th>Fonksiyonlar</th><th style="width:29%">Sınıflarla ilişkisi</th></tr>
-<tr><td>main.py</td><td>main()</td><td>arayuz modülünü başlatır</td></tr>
-<tr><td>arayuz.py</td><td>arayuzu_baslat(); iç yardımcılar: _verileri_yukle, _veritabanini_hazirla, _verileri_birlestir, _menu_goster, _listele, _sirala, _ara_ve_filtrele, _istatistik_yaz, _yaklasma_simulasyonu, _karadelik_sec, _yeni_karadelik_ekle, _knn_testi, _rapor_disa_aktar, _secenegi_calistir</td><td>Veritabani nesnesi oluşturur; yeni kayıtta Karadelik nesnesi oluşturur</td></tr>
-<tr><td>veri_islemleri.py</td><td>csv_oku, _satiri_karadelige_cevir, tekrar_var_mi, _alan_degeri, secim_sirala, ara, filtrele, istatistik_hesapla, sayi_yaz, _satiri_hizala, tablo_olustur</td><td>CSV satırlarından Karadelik nesneleri oluşturur</td></tr>
-<tr><td>yapay_zeka.py</td><td>tahmin_et, dogruluk_testi, _kutle_al, _uzakligi_al, en_sik_tur_dogrulugu</td><td>Karadelik kütlesi ve türünü kullanır</td></tr>
-<tr><td>karadelik.py</td><td>_pozitif_sayi ve Karadelik sınıfı</td><td>Bağımsız modül</td></tr>
-<tr><td>veritabani.py</td><td>Veritabani sınıfı</td><td>verileri_oku() Karadelik üretir</td></tr>
+<tr><td><em>main.py</em></td><td><em>main()</em></td><td><em>arayuz</em> modülünü başlatır</td></tr>
+<tr><td><em>arayuz.py</em></td><td><em>arayuzu_baslat()</em>; iç yardımcılar: <em>_verileri_yukle</em>, <em>_veritabanini_hazirla</em>, <em>_verileri_birlestir</em>, <em>_menu_goster</em>, <em>_listele</em>, <em>_sirala</em>, <em>_ara_ve_filtrele</em>, <em>_istatistik_yaz</em>, <em>_yaklasma_simulasyonu</em>, <em>_karadelik_sec</em>, <em>_yeni_karadelik_ekle</em>, <em>_knn_testi</em>, <em>_rapor_disa_aktar</em>, <em>_secenegi_calistir</em></td><td><em>Veritabani</em> nesnesi oluşturur; yeni kayıtta <em>Karadelik</em> nesnesi oluşturur</td></tr>
+<tr><td><em>veri_islemleri.py</em></td><td><em>csv_oku</em>, <em>_satiri_karadelige_cevir</em>, <em>tekrar_var_mi</em>, <em>_alan_degeri</em>, <em>secim_sirala</em>, <em>ara</em>, <em>filtrele</em>, <em>istatistik_hesapla</em>, <em>sayi_yaz</em>, <em>_satiri_hizala</em>, <em>tablo_olustur</em></td><td>CSV satırlarından <em>Karadelik</em> nesneleri oluşturur</td></tr>
+<tr><td><em>yapay_zeka.py</em></td><td><em>tahmin_et</em>, <em>dogruluk_testi</em>, <em>_kutle_al</em>, <em>_uzakligi_al</em>, <em>en_sik_tur_dogrulugu</em></td><td><em>Karadelik</em> kütlesi ve türünü kullanır</td></tr>
+<tr><td><em>karadelik.py</em></td><td><em>_pozitif_sayi</em> ve <em>Karadelik</em> sınıfı</td><td>Bağımsız modül</td></tr>
+<tr><td><em>veritabani.py</em></td><td><em>Veritabani</em> sınıfı</td><td><em>verileri_oku()</em> <em>Karadelik</em> üretir</td></tr>
 </table>
 </div>
 
@@ -270,18 +288,18 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 <h2>8. Görev Dağılımı</h2>
 <table>
 <tr><th style="width:20%">Üye</th><th style="width:44%">Sorumlu olduğu bölüm / modül</th><th>Kullandığı teknoloji ve yapılar</th></tr>
-<tr><td rowspan="6">Dilara Gedük (265815041)</td><td>main.py, arayuz.py: menü, girdiler, simülasyon, rapor</td><td>input/print, sözlük, try/except, dosya yazma</td></tr>
-<tr><td>karadelik.py: sınıf, doğrulama, tür, olay ufku</td><td>sınıf ve nesne, math, ValueError</td></tr>
-<tr><td>veri_islemleri.py: CSV, Selection Sort, arama, istatistik</td><td>csv, liste/küme/sözlük, try/except</td></tr>
-<tr><td>veritabani.py: Veritabani sınıfı</td><td>sqlite3, SQL sorguları</td></tr>
-<tr><td>yapay_zeka.py: k-NN tahmini ve testi</td><td>math.log10, leave-one-out</td></tr>
+<tr><td rowspan="6">Dilara Gedük (265815041)</td><td><em>main.py</em>, <em>arayuz.py</em>: menü, girdiler, simülasyon, rapor</td><td><em>input/print</em>, sözlük, <em>try/except</em>, dosya yazma</td></tr>
+<tr><td><em>karadelik.py</em>: sınıf, doğrulama, tür, olay ufku</td><td>sınıf ve nesne, <em>math</em>, <em>ValueError</em></td></tr>
+<tr><td><em>veri_islemleri.py</em>: CSV, Selection Sort, arama, istatistik</td><td><em>csv</em>, liste/küme/sözlük, <em>try/except</em></td></tr>
+<tr><td><em>veritabani.py</em>: <em>Veritabani</em> sınıfı</td><td><em>sqlite3</em>, SQL sorguları</td></tr>
+<tr><td><em>yapay_zeka.py</em>: k-NN tahmini ve testi</td><td><em>math.log10</em>, leave-one-out</td></tr>
 <tr><td>Veri seti, rapor, sunum, GitHub</td><td>CSV, Git, GitHub</td></tr>
 </table>
 <p class="not">Tek kişilik proje olduğundan tüm bölümlerin sorumlusu proje sahibidir.</p>
 
 <h2>9. Sonuç</h2>
 <h3>Projenin çıktısı</h3>
-<pre class="terminal"><span class="g">&gt; python main.py</span>
+<pre class="terminal">&gt; python main.py
 7 hatalı veya tekrarlı CSV satırı atlandı:
   - Satır 26: Karadeliğin adı boş olamaz.
   - Satır 27: Kütle sıfırdan büyük ve sonlu olmalıdır.
@@ -289,11 +307,11 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
   - Satır 31: 'Cygnus X-1' tekrarlanıyor.
   - Satır 32: Uzaklık sayısal olmalıdır.
 | Geçerli kayıt: 24  |  Atlanan CSV satırı: 7                |
-Seçimin [0-8]: <span class="g">4</span>
+Seçimin [0-8]: 4
 Toplam kayıt: 24
 Ortalama kütle: 4.622.426.364,93 Güneş kütlesi
 Medyan kütle: 4.307,50 Güneş kütlesi
-Seçimin [0-8]: <span class="g">7</span>
+Seçimin [0-8]: 7
 k-NN doğruluğu: 23/24 (%95,8)
   Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
 Karşılaştırma: hep en sık türü söyleyen basit tahmin 11/24 (%45,8) doğru.</pre>
@@ -302,11 +320,11 @@ Karşılaştırma: hep en sık türü söyleyen basit tahmin 11/24 (%45,8) doğr
 <h3>Karşılaşılan zorluklar</h3>
 <ul>
 <li>Büyük sayılar: sonuçlar bilinen değerlerle doğrulandı (1 Güneş kütlesi → 2,95 km).</li>
-<li>Hatalı veriyi programı durdurmadan ayıklamak: try/except ve continue kullanıldı.</li>
-<li>Az örnekli sınıf: 4 orta kütleli kayıt var; modelin tek hatası (M82 X-1) bu sınıftan.</li>
-<li>Türkçe karakterler: CSV dosyası utf-8-sig kodlamasıyla okundu.</li>
+<li>Hatalı veriyi programı durdurmadan ayıklamak: <em>try/except</em> ve <em>continue</em> kullanıldı.</li>
+<li>Az örnekli sınıf: 4 orta kütleli kayıt var; modelin tek hatası (<em>M82 X-1</em>) bu sınıftan.</li>
+<li>Türkçe karakterler: CSV dosyası <em>utf-8-sig</em> kodlamasıyla okundu.</li>
 </ul>
-<p><b>Geliştirme önerileri:</b> Kerr karadelikleri, gelgit ve zaman genişlemesi hesapları, matplotlib grafikleri, daha çok orta kütleli veri.</p>
+<p><strong>Geliştirme önerileri:</strong> Kerr karadelikleri, gelgit ve zaman genişlemesi hesapları, matplotlib grafikleri, daha çok orta kütleli veri.</p>
 </div>
 
 </body>

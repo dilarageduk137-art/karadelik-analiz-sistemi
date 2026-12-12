@@ -3,8 +3,8 @@
 import os
 import sqlite3
 
-from .karadelik import Karadelik, TURLER
-from .veri_islemleri import (
+from src.karadelik import Karadelik, TURLER
+from src.veri_islemleri import (
     VARSAYILAN_CSV,
     ara,
     csv_oku,
@@ -15,8 +15,8 @@ from .veri_islemleri import (
     tablo_olustur,
     tekrar_var_mi,
 )
-from .veritabani import Veritabani
-from .yapay_zeka import dogruluk_testi, en_sik_tur_dogrulugu
+from src.veritabani import Veritabani
+from src.yapay_zeka import dogruluk_testi, en_sik_tur_dogrulugu
 
 
 def _verileri_birlestir(csv_verileri, db_verileri):

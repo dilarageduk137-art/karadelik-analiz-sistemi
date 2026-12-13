@@ -255,7 +255,7 @@ def _veritabanini_hazirla(csv_verileri):
         veritabani = Veritabani()
         veritabani.toplu_kayit_ekle(csv_verileri)
         return veritabani, veritabani.verileri_oku()
-    except (OSError, sqlite3.Error) as hata:
+    except (OSError, sqlite3.Error, ValueError) as hata:
         print(f"Veritabanı açılamadı, yalnızca CSV kullanılacak: {hata}")
         return None, []
 

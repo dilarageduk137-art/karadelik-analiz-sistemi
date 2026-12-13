@@ -231,12 +231,13 @@ def _satiri_hizala(degerler, genislikler):
 def tablo_olustur(veriler):
     """Karadelikleri okunabilir, sabit genişlikli metin tablosuna çevirir."""
     basliklar = [
-        "İsim", "Kütle (Güneş)", "Tür", "Uzaklık (ışık yılı)",
+        "No", "İsim", "Kütle (Güneş)", "Tür", "Uzaklık (ışık yılı)",
         "Olay ufku (km)", "Galaksi",
     ]
     satirlar = []
-    for item in veriler:
+    for sira, item in enumerate(veriler, start=1):
         satirlar.append([
+            str(sira),
             item.isim,
             sayi_yaz(item.kutle_gunes),
             item.tur_belirle(),

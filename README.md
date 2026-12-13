@@ -35,7 +35,7 @@ CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Ayır�
 3. Ad/galaksi ara veya türe göre filtrele
 4. İstatistikleri göster
 5. Olay ufkuna yaklaşma simülasyonu
-6. Yeni karadelik kaydet
+6. Yeni karadelik kaydet (türü k-NN ile de tahmin edilir)
 7. k-NN doğruluk testi
 8. Metin raporu dışa aktar
 9. Eklenen kaydı sil

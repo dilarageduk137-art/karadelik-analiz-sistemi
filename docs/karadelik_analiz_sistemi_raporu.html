@@ -83,7 +83,7 @@ pre.terminal .g { color: #fbbf24; }
 <ul>
 <li>Hatalı satırlar satır numarası ve nedeniyle raporlanır; program durmaz.</li>
 <li>Kütleler çok çarpık dağıldığı için ortalamanın yanında medyan da hesaplanır (ortalama 3,26 milyar, medyan 11,8 Güneş kütlesi).</li>
-<li>Tür, sınırlar modele verilmeden k-NN ile tahmin edilir ve leave-one-out yöntemiyle test edilir.</li>
+<li>Tür, sınırlar modele verilmeden k-NN ile tahmin edilir (yeni eklenen kayıtta da) ve leave-one-out yöntemiyle test edilir.</li>
 <li>Kayıtlar SQLite’ta kalıcı tutulur; aynı ad ikinci kez eklenmez.</li>
 </ul>
 </div>
@@ -92,7 +92,7 @@ pre.terminal .g { color: #fbbf24; }
 <h2>3. Kullanılan Teknolojiler</h2>
 <table>
 <tr><th style="width:28%">Teknoloji</th><th>Projede ne için kullanıldı</th></tr>
-<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 938 satırdır (sınır 1000).</td></tr>
+<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 940 satırdır (sınır 1000).</td></tr>
 <tr><td>Arayüz: konsol menüsü</td><td><em>input</em> ve <em>print</em> ile 0–9 menüsü, girdi doğrulama ve sonuçların gösterimi (<em>arayuz.py</em>).</td></tr>
 <tr><td>Veritabanı: SQLite</td><td>Kayıtları <em>karadelikler.db</em> dosyasında saklama, ekleme ve okuma (<em>veritabani.py</em>).</td></tr>
 <tr><td>Yapay zekâ modeli: k-NN</td><td>Kütleye göre tür tahmini ve leave-one-out doğruluk testi; kütüphane kullanmadan yazıldı (<em>yapay_zeka.py</em>).</td></tr>

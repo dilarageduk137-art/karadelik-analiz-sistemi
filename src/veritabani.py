@@ -4,9 +4,9 @@ import os
 import sqlite3
 
 from .karadelik import Karadelik
+from .veri_islemleri import PROJE_DIZINI
 
 
-PROJE_DIZINI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VARSAYILAN_DB = os.path.join(PROJE_DIZINI, "karadelikler.db")
 EKLEME_SORGUSU = """
     INSERT OR IGNORE INTO karadelikler

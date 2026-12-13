@@ -92,7 +92,7 @@ pre.terminal .g { color: #fbbf24; }
 <h2>3. Kullanılan Teknolojiler</h2>
 <table>
 <tr><th style="width:28%">Teknoloji</th><th>Projede ne için kullanıldı</th></tr>
-<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 933 satırdır (sınır 1000).</td></tr>
+<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 938 satırdır (sınır 1000).</td></tr>
 <tr><td>Arayüz: konsol menüsü</td><td><em>input</em> ve <em>print</em> ile 0–9 menüsü, girdi doğrulama ve sonuçların gösterimi (<em>arayuz.py</em>).</td></tr>
 <tr><td>Veritabanı: SQLite</td><td>Kayıtları <em>karadelikler.db</em> dosyasında saklama, ekleme ve okuma (<em>veritabani.py</em>).</td></tr>
 <tr><td>Yapay zekâ modeli: k-NN</td><td>Kütleye göre tür tahmini ve leave-one-out doğruluk testi; kütüphane kullanmadan yazıldı (<em>yapay_zeka.py</em>).</td></tr>
@@ -104,8 +104,8 @@ pre.terminal .g { color: #fbbf24; }
 <p><strong>Girdi:</strong> <em>data/karadelikler.csv</em> (<em>isim, kutle_gunes, uzaklik_isik_yili, galaksi</em>) ve kullanıcının menü seçimleri. <strong>Çıktı:</strong> ekrandaki tablolar ve sonuçlar, <em>karadelikler.db</em> veritabanı ve <em>data/analiz_raporu.txt</em> dosyası.</p>
 <ol>
 <li><em>main.py</em> programı başlatır; Ctrl+C’ye basılırsa program hata yığını göstermeden kapanır.</li>
-<li>CSV dosyası UTF-8 olarak açılır ve başlık satırı kontrol edilir.</li>
-<li>Her satırdan bir <em>Karadelik</em> nesnesi oluşturulmaya çalışılır. Sütun sayısı 4 değilse, ad boşsa, kütle ya da uzaklık sonlu ve pozitif bir sayı değilse, kütle 10¹² Güneş kütlesini aşıyorsa ya da ad tekrar ediyorsa satır, numarası ve nedeniyle hata listesine eklenir; döngü sonraki satıra geçer.</li>
+<li>CSV dosyası UTF-8 olarak açılır; ayırıcı (virgül ya da Excel’in noktalı virgülü) ilk satırdan anlaşılır ve başlık kontrol edilir.</li>
+<li>Boş satırlar atlanır; diğer her satırdan bir <em>Karadelik</em> nesnesi oluşturulmaya çalışılır. Sütun sayısı 4 değilse, ad boşsa, kütle ya da uzaklık sonlu ve pozitif bir sayı değilse, kütle 10¹² Güneş kütlesini aşıyorsa ya da ad tekrar ediyorsa satır, numarası ve nedeniyle hata listesine eklenir; döngü sonraki satıra geçer.</li>
 <li>Geçerli nesnede kütle kilograma çevrilir ve olay ufku <em>Rs = 2GM / c²</em> ile km olarak saklanır. Tür kütleden belirlenir: Yıldızsal &lt; 100 ≤ Orta Kütleli &lt; 100.000 ≤ Süper Kütleli.</li>
 <li>Kayıtlar SQLite’a <em>INSERT OR IGNORE</em> ile eklenir ve veritabanındakilerle birleştirilir; veritabanı açılamazsa yalnızca CSV kullanılır.</li>
 <li>Hatalar ekrana yazılır ve menü gösterilir. 0 girilene kadar seçilen işlem (1–9) yapılır; geçersiz seçimde uyarı verilir.</li>
@@ -119,6 +119,7 @@ pre.terminal .g { color: #fbbf24; }
   hatalar ← [], kayıtlar ← [], görülen ← boş küme
   CSV dosyasını aç; başlık yanlışsa hata ver ve dur
   HER satır İÇİN
+    EĞER satır boşsa SONRAKİ satıra geç
     nesne, hata ← satırı_karadeliğe_çevir(satır, görülen)
     EĞER hata VARSA hatalar'a ekle; SONRAKİ satıra geç
     görülen'e nesne.ad, kayıtlar'a nesne ekle

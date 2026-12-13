@@ -14,7 +14,7 @@ Programlama 1 dönem sonu projesi. Karadelik verilerini CSV'den okur, doğrular,
 - `src/veri_islemleri.py`: CSV doğrulama, tekrar kontrolü, Selection Sort, arama, filtreleme, istatistik ve tablo.
 - `src/veritabani.py`: SQLite tablosu, `INSERT OR IGNORE` ile kayıt ekleme ve kayıtları okuma.
 - `src/yapay_zeka.py`: Dış paket kullanmadan k-en yakın komşu tahmini ve leave-one-out doğruluk ölçümü.
-- `src/arayuz.py`: Konsol menüsü ve 1–8 arasındaki işlemler.
+- `src/arayuz.py`: Konsol menüsü ve 1–9 arasındaki işlemler.
 - `main.py`: Programın başlangıç noktası.
 
 ## Veri ve sınıflandırma
@@ -38,10 +38,11 @@ CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Örnek
 6. Yeni karadelik kaydet
 7. k-NN doğruluk testi
 8. Metin raporu dışa aktar
+9. Eklenen kaydı sil
 0. Çıkış
 ~~~
 
-Yeni kayıtlar `karadelikler.db` dosyasına yazılır. Rapor `data/analiz_raporu.txt` konumuna kaydedilir. Bu iki dosya uygulama tarafından üretilir ve Git'e eklenmemelidir.
+Yeni kayıtlar `karadelikler.db` dosyasına yazılır; 9. seçenek yalnızca bu sonradan eklenen kayıtları siler, CSV'deki kayıtlara dokunmaz. Rapor `data/analiz_raporu.txt` konumuna kaydedilir. Bu iki dosya uygulama tarafından üretilir ve Git'e eklenmemelidir.
 
 ## Ekip ve görevler
 
@@ -67,7 +68,7 @@ Bireysel proje; tüm bölümlerin sorumlusu **Dilara Gedük**'tür.
   - Satır 31: 'Cygnus X-1' tekrarlanıyor.
   - Satır 32: Uzaklık sayısal olmalıdır.
 
-Seçimin [0-8]: 4
+Seçimin [0-9]: 4
 Toplam kayıt: 34
 Ortalama kütle: 3.262.889.201,09 Güneş kütlesi
 Medyan kütle: 11,80 Güneş kütlesi
@@ -78,7 +79,7 @@ Tür dağılımı:
   Orta Kütleli: 4
   Süper Kütleli: 9
 
-Seçimin [0-8]: 7
+Seçimin [0-9]: 7
 k-NN doğruluğu: 33/34 (%97,1)
   Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
 Karşılaştırma: hep en sık türü söyleyen basit tahmin 21/34 (%61,8) doğru.

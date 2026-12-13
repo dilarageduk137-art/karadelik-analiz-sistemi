@@ -8,6 +8,11 @@ from .karadelik import Karadelik
 
 PROJE_DIZINI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VARSAYILAN_DB = os.path.join(PROJE_DIZINI, "karadelikler.db")
+EKLEME_SORGUSU = """
+    INSERT OR IGNORE INTO karadelikler
+        (isim, kutle_gunes, uzaklik_isik_yili, galaksi)
+    VALUES (?, ?, ?, ?)
+"""
 
 
 class Veritabani:
@@ -73,12 +78,7 @@ class Veritabani:
         try:
             with baglanti:
                 imlec = baglanti.execute(
-                    """
-                    INSERT OR IGNORE INTO karadelikler
-                        (isim, kutle_gunes, uzaklik_isik_yili, galaksi)
-                    VALUES (?, ?, ?, ?)
-                    """,
-                    karadelik.kayit_degerleri(),
+                    EKLEME_SORGUSU, karadelik.kayit_degerleri()
                 )
                 return imlec.rowcount == 1
         finally:
@@ -96,14 +96,7 @@ class Veritabani:
         try:
             with baglanti:
                 for kayit in degerler:
-                    imlec = baglanti.execute(
-                        """
-                        INSERT OR IGNORE INTO karadelikler
-                            (isim, kutle_gunes, uzaklik_isik_yili, galaksi)
-                        VALUES (?, ?, ?, ?)
-                        """,
-                        kayit,
-                    )
+                    imlec = baglanti.execute(EKLEME_SORGUSU, kayit)
                     eklenen += imlec.rowcount
                 return eklenen
         finally:

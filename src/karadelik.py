@@ -16,8 +16,8 @@ def _pozitif_sayi(deger, alan_adi):
     if isinstance(deger, bool):
         raise ValueError(f"{alan_adi} sayısal olmalıdır.")
     try:
-        sayi = float(deger)
-    except (TypeError, ValueError):
+        sayi = float(str(deger).replace(",", "."))
+    except ValueError:
         raise ValueError(f"{alan_adi} sayısal olmalıdır.")
     if not math.isfinite(sayi) or sayi <= 0:
         raise ValueError(f"{alan_adi} sıfırdan büyük ve sonlu olmalıdır.")

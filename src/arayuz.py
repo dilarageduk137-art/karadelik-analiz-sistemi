@@ -32,14 +32,14 @@ def _verileri_birlestir(csv_verileri, db_verileri):
     return birlesik
 
 
-def _karadelik_sec(veriler):
+def _karadelik_sec(veriler, islem="Simüle edilecek"):
     """Kullanıcıdan listedeki bir karadeliğin sıra numarasını alır."""
     if not veriler:
         print("Seçilecek karadelik bulunmuyor.")
         return None
     print(tablo_olustur(veriler))
     try:
-        sira = int(input("Simüle edilecek karadeliğin sıra numarası: "))
+        sira = int(input(f"{islem} karadeliğin sıra numarası: "))
     except ValueError:
         print("Lütfen geçerli bir tam sayı gir.")
         return None
@@ -91,6 +91,7 @@ def _menu_goster(kayit_sayisi, atlanan_satir_sayisi):
         "[6] Yeni karadelik kaydet",
         "[7] k-NN doğruluk testi",
         "[8] Raporu dışa aktar",
+        "[9] Eklenen kaydı sil",
         "[0] Çıkış",
     ]
 
@@ -189,6 +190,28 @@ def _yeni_karadelik_ekle(veriler, veritabani):
         return
     veriler.append(karadelik)
     print(f"'{karadelik.isim}' kaydedildi. Türü: {karadelik.tur_belirle()}.")
+
+
+def _eklenen_kaydi_sil(veriler, veritabani):
+    """Menüden sonradan eklenen bir kaydı veritabanından ve listeden siler."""
+    if veritabani is None:
+        print("Veritabanı kullanılamadığı için kayıt silinemiyor.")
+        return
+    csv_isimleri = {item.isim.casefold() for item in csv_oku()[0]}
+    eklenenler = [
+        item for item in veriler if item.isim.casefold() not in csv_isimleri
+    ]
+    if not eklenenler:
+        print("Silinecek kayıt yok; CSV'deki kayıtlar buradan silinmez.")
+        return
+    karadelik = _karadelik_sec(eklenenler, "Silinecek")
+    if karadelik is None:
+        return
+    if not veritabani.kayit_sil(karadelik.isim):
+        print("Bu kayıt veritabanında bulunamadı.")
+        return
+    veriler.remove(karadelik)
+    print(f"'{karadelik.isim}' silindi.")
 
 
 def _knn_testi(veriler):
@@ -290,18 +313,20 @@ def _secenegi_calistir(secim, veriler, hatalar, veritabani):
         _knn_testi(veriler)
     elif secim == "8":
         _rapor_disa_aktar(veriler, hatalar)
+    elif secim == "9":
+        _eklenen_kaydi_sil(veriler, veritabani)
     else:
         return False
     return True
 
 
 def arayuzu_baslat():
-    """CSV ve SQLite verilerini birleştirerek 1-8 menüsünü başlatır."""
+    """CSV ve SQLite verilerini birleştirerek 1-9 menüsünü başlatır."""
     veriler, hatalar, veritabani = _verileri_yukle()
     while True:
         _menu_goster(len(veriler), len(hatalar))
         try:
-            secim = input("Seçimin [0-8]: ").strip()
+            secim = input("Seçimin [0-9]: ").strip()
         except EOFError:
             print("\nProgram sonlandırıldı.")
             return
@@ -314,4 +339,4 @@ def arayuzu_baslat():
             print(f"İşlem tamamlanamadı: {hata}")
             continue
         if not gecerli:
-            print("Geçersiz seçim. 0-8 arasında bir değer gir.")
+            print("Geçersiz seçim. 0-9 arasında bir değer gir.")

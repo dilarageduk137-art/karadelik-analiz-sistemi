@@ -120,3 +120,15 @@ class Veritabani:
         for isim, kutle, uzaklik, galaksi in satirlar:
             karadelikler.append(Karadelik(isim, kutle, uzaklik, galaksi))
         return karadelikler
+
+    def kayit_sil(self, isim):
+        """Verilen adlı kaydı siler; silindiyse True döndürür."""
+        baglanti = self._baglanti_ac()
+        try:
+            with baglanti:
+                imlec = baglanti.execute(
+                    "DELETE FROM karadelikler WHERE isim = ?", (isim,)
+                )
+                return imlec.rowcount == 1
+        finally:
+            self._baglantiyi_kapat(baglanti)

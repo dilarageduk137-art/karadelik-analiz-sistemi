@@ -16,7 +16,7 @@ from .veri_islemleri import (
     tekrar_var_mi,
 )
 from .veritabani import Veritabani
-from .yapay_zeka import dogruluk_testi, en_sik_tur_dogrulugu
+from .yapay_zeka import dogruluk_testi, en_sik_tur_dogrulugu, tahmin_et
 
 
 def _verileri_birlestir(csv_verileri, db_verileri):
@@ -188,8 +188,10 @@ def _yeni_karadelik_ekle(veriler, veritabani):
     if not veritabani.kayit_ekle(karadelik):
         print("Bu kayıt veritabanında zaten bulunuyor.")
         return
+    tahmin = tahmin_et(karadelik, veriler) if veriler else "yok"
     veriler.append(karadelik)
-    print(f"'{karadelik.isim}' kaydedildi. Türü: {karadelik.tur_belirle()}.")
+    print(f"'{karadelik.isim}' kaydedildi. Türü: {karadelik.tur_belirle()}, "
+          f"k-NN tahmini: {tahmin}.")
 
 
 def _eklenen_kaydi_sil(veriler, veritabani):

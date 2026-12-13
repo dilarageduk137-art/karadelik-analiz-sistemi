@@ -40,7 +40,9 @@ def csv_oku(dosya_yolu=VARSAYILAN_CSV):
 
     try:
         with open(dosya_yolu, "r", newline="", encoding="utf-8-sig") as dosya:
-            okuyucu = csv.reader(dosya)
+            ayirici = ";" if ";" in dosya.readline() else ","
+            dosya.seek(0)
+            okuyucu = csv.reader(dosya, delimiter=ayirici)
             basliklar = next(okuyucu, None)
             if basliklar is None:
                 return [], ["CSV dosyası boş."]
@@ -55,6 +57,8 @@ def csv_oku(dosya_yolu=VARSAYILAN_CSV):
                 ]
 
             for satir_no, satir in enumerate(okuyucu, start=2):
+                if not "".join(satir).strip():
+                    continue
                 karadelik, hata = _satiri_karadelige_cevir(
                     satir_no, satir, gorulen_isimler
                 )

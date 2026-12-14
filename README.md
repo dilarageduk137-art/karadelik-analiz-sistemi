@@ -34,7 +34,7 @@ CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Ayır�
 
 - **Üst çubuk:** ad veya galaksiye göre arama, türe göre filtre (`Ara / filtrele`); alan seçip `Azalan` kutusuyla Selection Sort sıralaması (`Sırala`).
 - **Tablo:** kayıtlar sıra numarasıyla listelenir; simülasyon ve silme için satır tablodan seçilir.
-- **Düğmeler:** `İstatistik`, `k-NN testi`, `Yaklaşma simülasyonu` (seçili karadelik), `Seçili kaydı sil`, `Raporu kaydet`.
+- **Düğmeler:** `İstatistik`, `k-NN testi`, `Yaklaşma simülasyonu` (seçili karadelik; olay ufku Everest, Dünya, Güneş ya da Dünya–Güneş uzaklığıyla kıyaslanır), `Seçili kaydı sil`, `Raporu kaydet`.
 - **Yeni karadelik formu:** ad, kütle, uzaklık ve galaksi girilip `Kaydet` düğmesine basılır; türü k-NN ile de tahmin edilir. Hatalı girişte uyarı penceresi açılır, program kapanmaz.
 - **Sonuç alanı ve durum satırı:** işlemlerin çıktısı ve gösterilen/geçerli/atlanan kayıt sayıları.
 

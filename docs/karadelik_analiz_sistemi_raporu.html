@@ -78,13 +78,13 @@ pre.terminal .g { color: #fbbf24; }
 <p><strong>Kimi ilgilendiriyor?</strong> Karadelikleri derste karşılaştırmak isteyen fizik ve astronomi öğretmenlerini, öğrencileri ve bilim meraklılarını.</p>
 <p><strong>Neden sorun?</strong> Tek bir hatalı satır ya da birim hatası bütün karşılaştırmayı bozar. En hafif (3,97) ve en ağır (40,7 milyar Güneş kütlesi) karadelik arasında 10 milyar kattan fazla fark olduğundan ölçeği sezmek de zordur.</p>
 <p><strong>Amaç.</strong> Karadelik verisini CSV dosyasından okuyup doğrulayan, her karadeliğin olay ufkunu hesaplayıp türünü belirleyen, kayıtları SQLite veritabanında saklayan ve türü k-en yakın komşu (k-NN) modeliyle tahmin edip doğruluğunu ölçen, pencereli (tkinter) bir Python uygulaması geliştirmek.</p>
-<p><strong>Kapsam.</strong> Program tek pencerede CSV okuma ve doğrulama, tabloda listeleme, Selection Sort ile sıralama, arama ve filtreleme, istatistik (ortalama, medyan, tür dağılımı), olay ufkuna yaklaşma simülasyonu, yeni kayıt ekleme ve silme, k-NN doğruluk testi ve metin raporu işlemlerini yapar. 1000 satır sınırı nedeniyle dönen (Kerr) karadelikler, grafik çizimi ve internetten canlı veri çekme kapsam dışında bırakılmıştır. Veri değerlerinin kaynakları docs/VERI_KAYNAKLARI.md dosyasındadır.</p>
+<p><strong>Kapsam.</strong> Program tek pencerede CSV okuma ve doğrulama, tabloda listeleme, Selection Sort ile sıralama, arama ve filtreleme, istatistik (ortalama, medyan, tür dağılımı), olay ufkuna yaklaşma simülasyonu ve ölçek karşılaştırması, yeni kayıt ekleme ve silme, k-NN doğruluk testi ve metin raporu işlemlerini yapar. 1000 satır sınırı nedeniyle dönen (Kerr) karadelikler, grafik çizimi ve internetten canlı veri çekme kapsam dışında bırakılmıştır. Veri değerlerinin kaynakları docs/VERI_KAYNAKLARI.md dosyasındadır.</p>
 <p><strong>Yenilik.</strong> Projeyi benzer örneklerden ayıran özellikler:</p>
 <ul>
 <li>Hatalı satırlar satır numarası ve nedeniyle raporlanır; program durmaz.</li>
 <li>Kütleler çok çarpık dağıldığı için ortalamanın yanında medyan da hesaplanır (ortalama 3,26 milyar, medyan 11,8 Güneş kütlesi).</li>
 <li>Tür, sınırlar modele verilmeden k-NN ile tahmin edilir (yeni eklenen kayıtta da) ve leave-one-out yöntemiyle test edilir.</li>
-<li>Kayıtlar SQLite’ta kalıcı tutulur; aynı ad ikinci kez eklenmez.</li>
+<li>Ölçeği sezmek için olay ufku tanıdık bir uzunlukla kıyaslanır: Cygnus X-1 Everest’in 7, Sagittarius A* Güneş yarıçapının 17,6 katı.</li>
 </ul>
 </div>
 
@@ -92,7 +92,7 @@ pre.terminal .g { color: #fbbf24; }
 <h2>3. Kullanılan Teknolojiler</h2>
 <table>
 <tr><th style="width:28%">Teknoloji</th><th>Projede ne için kullanıldı</th></tr>
-<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>tkinter</em> (pencere), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 959 satırdır (sınır 1000).</td></tr>
+<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>tkinter</em> (pencere), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 976 satırdır (sınır 1000).</td></tr>
 <tr><td>Arayüz: tkinter penceresi</td><td><em>ttk.Treeview</em> tablo, arama kutusu, tür ve sıralama seçicileri, işlem düğmeleri, yeni kayıt formu ve sonuç alanı; uyarılar <em>messagebox</em> ile (<em>arayuz.py</em>).</td></tr>
 <tr><td>Veritabanı: SQLite</td><td>Kayıtları <em>karadelikler.db</em> dosyasında saklama, ekleme, okuma ve silme (<em>veritabani.py</em>).</td></tr>
 <tr><td>Yapay zekâ modeli: k-NN</td><td>Kütleye göre tür tahmini ve leave-one-out doğruluk testi; kütüphane kullanmadan yazıldı (<em>yapay_zeka.py</em>).</td></tr>
@@ -305,7 +305,7 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 <table>
 <tr><th style="width:21%">Modül</th><th>Fonksiyonlar</th><th style="width:29%">Sınıflarla ilişkisi</th></tr>
 <tr><td><em>main.py</em></td><td><em>main()</em></td><td><em>arayuz</em> modülünü başlatır</td></tr>
-<tr><td><em>arayuz.py</em></td><td><em>arayuzu_baslat()</em>, <em>KaradelikPenceresi</em> sınıfı; yardımcılar: <em>_verileri_birlestir</em>, <em>_verileri_yukle</em>, <em>_istatistik_metni</em>, <em>_knn_metni</em>, <em>_simulasyon_metni</em>, <em>_raporu_yaz</em>, <em>_dugme</em></td><td><em>Veritabani</em> nesnesi kullanır; formdan <em>Karadelik</em> nesnesi oluşturur</td></tr>
+<tr><td><em>arayuz.py</em></td><td><em>arayuzu_baslat()</em>, <em>KaradelikPenceresi</em> sınıfı; yardımcılar: <em>_verileri_birlestir</em>, <em>_verileri_yukle</em>, <em>_istatistik_metni</em>, <em>_knn_metni</em>, <em>_simulasyon_metni</em>, <em>_olcek_metni</em>, <em>_raporu_yaz</em>, <em>_dugme</em></td><td><em>Veritabani</em> nesnesi kullanır; formdan <em>Karadelik</em> nesnesi oluşturur</td></tr>
 <tr><td><em>veri_islemleri.py</em></td><td><em>csv_oku</em>, <em>_satiri_karadelige_cevir</em>, <em>tekrar_var_mi</em>, <em>_alan_degeri</em>, <em>secim_sirala</em>, <em>ara</em>, <em>filtrele</em>, <em>istatistik_hesapla</em>, <em>sayi_yaz</em>, <em>_satiri_hizala</em>, <em>kayit_hucreleri</em>, <em>tablo_olustur</em></td><td>CSV satırlarından <em>Karadelik</em> nesneleri oluşturur</td></tr>
 <tr><td><em>yapay_zeka.py</em></td><td><em>tahmin_et</em>, <em>dogruluk_testi</em>, <em>_kutle_al</em>, <em>_uzakligi_al</em>, <em>en_sik_tur_dogrulugu</em></td><td><em>Karadelik</em> kütlesi ve türünü kullanır</td></tr>
 <tr><td><em>karadelik.py</em></td><td><em>_pozitif_sayi</em> ve <em>Karadelik</em> sınıfı</td><td>Bağımsız modül</td></tr>

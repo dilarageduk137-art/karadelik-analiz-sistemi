@@ -61,7 +61,7 @@ pre.terminal .g { color: #fbbf24; }
 <div class="ust-bilgi">Programlama 1 · Dönem Sonu Proje Raporu</div>
 <div class="kapak-cizgi"></div>
 <h1>Karadelik Analiz Sistemi</h1>
-<div class="alt-baslik">Karadelik verisini doğrulayan, olay ufkunu hesaplayan, SQLite’ta saklayan ve türünü k-NN ile tahmin eden Python konsol uygulaması</div>
+<div class="alt-baslik">Karadelik verisini doğrulayan, olay ufkunu hesaplayan, SQLite’ta saklayan ve türünü k-NN ile tahmin eden pencereli Python uygulaması</div>
 
 <h2>1. Kapak Bilgileri</h2>
 <table>
@@ -77,8 +77,8 @@ pre.terminal .g { color: #fbbf24; }
 <p><strong>Problem.</strong> Karadeliklerin kütle ve uzaklık bilgileri NASA, ESA ve bilimsel makalelerde farklı birimlerle (kpc, Mpc, ışık yılı) ve dağınık biçimde verilir. Bu değerler bir tabloya derlendiğinde eksik, hatalı ya da tekrarlanan satırlar oluşabilir. Olay ufku yarıçapını bulmak için kütlenin kilograma çevrilip <em>Rs = 2GM / c²</em> formülüne konması gerekir; kütleler 10³¹ ile 10⁴¹ kg arasında olduğundan elle hesap hataya çok açıktır.</p>
 <p><strong>Kimi ilgilendiriyor?</strong> Karadelikleri derste karşılaştırmak isteyen fizik ve astronomi öğretmenlerini, öğrencileri ve bilim meraklılarını.</p>
 <p><strong>Neden sorun?</strong> Tek bir hatalı satır ya da birim hatası bütün karşılaştırmayı bozar. En hafif (3,97) ve en ağır (40,7 milyar Güneş kütlesi) karadelik arasında 10 milyar kattan fazla fark olduğundan ölçeği sezmek de zordur.</p>
-<p><strong>Amaç.</strong> Karadelik verisini CSV dosyasından okuyup doğrulayan, her karadeliğin olay ufkunu hesaplayıp türünü belirleyen, kayıtları SQLite veritabanında saklayan ve türü k-en yakın komşu (k-NN) modeliyle tahmin edip doğruluğunu ölçen bir Python konsol uygulaması geliştirmek.</p>
-<p><strong>Kapsam.</strong> Program CSV okuma ve doğrulama, listeleme, Selection Sort ile sıralama, arama ve filtreleme, istatistik (ortalama, medyan, tür dağılımı), olay ufkuna yaklaşma simülasyonu, yeni kayıt ekleme ve silme, k-NN doğruluk testi ve metin raporu işlemlerini yapar. 1000 satır sınırı nedeniyle dönen (Kerr) karadelikler, grafik arayüz ve internetten canlı veri çekme kapsam dışında bırakılmıştır. Veri değerlerinin kaynakları docs/VERI_KAYNAKLARI.md dosyasındadır.</p>
+<p><strong>Amaç.</strong> Karadelik verisini CSV dosyasından okuyup doğrulayan, her karadeliğin olay ufkunu hesaplayıp türünü belirleyen, kayıtları SQLite veritabanında saklayan ve türü k-en yakın komşu (k-NN) modeliyle tahmin edip doğruluğunu ölçen, pencereli (tkinter) bir Python uygulaması geliştirmek.</p>
+<p><strong>Kapsam.</strong> Program tek pencerede CSV okuma ve doğrulama, tabloda listeleme, Selection Sort ile sıralama, arama ve filtreleme, istatistik (ortalama, medyan, tür dağılımı), olay ufkuna yaklaşma simülasyonu, yeni kayıt ekleme ve silme, k-NN doğruluk testi ve metin raporu işlemlerini yapar. 1000 satır sınırı nedeniyle dönen (Kerr) karadelikler, grafik çizimi ve internetten canlı veri çekme kapsam dışında bırakılmıştır. Veri değerlerinin kaynakları docs/VERI_KAYNAKLARI.md dosyasındadır.</p>
 <p><strong>Yenilik.</strong> Projeyi benzer örneklerden ayıran özellikler:</p>
 <ul>
 <li>Hatalı satırlar satır numarası ve nedeniyle raporlanır; program durmaz.</li>
@@ -92,23 +92,23 @@ pre.terminal .g { color: #fbbf24; }
 <h2>3. Kullanılan Teknolojiler</h2>
 <table>
 <tr><th style="width:28%">Teknoloji</th><th>Projede ne için kullanıldı</th></tr>
-<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 940 satırdır (sınır 1000).</td></tr>
-<tr><td>Arayüz: konsol menüsü</td><td><em>input</em> ve <em>print</em> ile 0–9 menüsü, girdi doğrulama ve sonuçların gösterimi (<em>arayuz.py</em>).</td></tr>
-<tr><td>Veritabanı: SQLite</td><td>Kayıtları <em>karadelikler.db</em> dosyasında saklama, ekleme ve okuma (<em>veritabani.py</em>).</td></tr>
+<tr><td>Python 3.10+ ve standart kütüphane</td><td>Programlama dili; <em>csv</em> (CSV okuma), <em>sqlite3</em> (veritabanı), <em>tkinter</em> (pencere), <em>math</em> (log10, isfinite) ve <em>os</em> (dosya yolları) modülleri. Harici paket yoktur. Kaynak kod 7 Python dosyası, toplam 961 satırdır (sınır 1000).</td></tr>
+<tr><td>Arayüz: tkinter penceresi</td><td><em>ttk.Treeview</em> tablo, arama kutusu, tür ve sıralama seçicileri, işlem düğmeleri, yeni kayıt formu ve sonuç alanı; uyarılar <em>messagebox</em> ile (<em>arayuz.py</em>).</td></tr>
+<tr><td>Veritabanı: SQLite</td><td>Kayıtları <em>karadelikler.db</em> dosyasında saklama, ekleme, okuma ve silme (<em>veritabani.py</em>).</td></tr>
 <tr><td>Yapay zekâ modeli: k-NN</td><td>Kütleye göre tür tahmini ve leave-one-out doğruluk testi; kütüphane kullanmadan yazıldı (<em>yapay_zeka.py</em>).</td></tr>
 <tr><td>Geliştirme araçları</td><td>Visual Studio Code (IDE), Git ve GitHub Desktop (sürüm kontrolü), pycodestyle (PEP 8 denetimi).</td></tr>
-<tr><td>Yapay zekâ araçları (yönerge md. 9)</td><td>ChatGPT ve Claude; kod yazımı ve incelemesi, rapor ve sunum hazırlığında yardımcı araç olarak kullanıldı. Kod, bütün menü seçenekleri çalıştırılarak test edildi.</td></tr>
+<tr><td>Yapay zekâ araçları (yönerge md. 9)</td><td>ChatGPT ve Claude; kod yazımı ve incelemesi, rapor ve sunum hazırlığında yardımcı araç olarak kullanıldı. Kod, penceredeki bütün düğmeler denenerek test edildi.</td></tr>
 </table>
 
 <h2>4. Algoritma Tanımı</h2>
-<p><strong>Girdi:</strong> <em>data/karadelikler.csv</em> (<em>isim, kutle_gunes, uzaklik_isik_yili, galaksi</em>) ve kullanıcının menü seçimleri. <strong>Çıktı:</strong> ekrandaki tablolar ve sonuçlar, <em>karadelikler.db</em> veritabanı ve <em>data/analiz_raporu.txt</em> dosyası.</p>
+<p><strong>Girdi:</strong> <em>data/karadelikler.csv</em> (<em>isim, kutle_gunes, uzaklik_isik_yili, galaksi</em>) ve kullanıcının penceredeki seçimleri (düğmeler, arama, form). <strong>Çıktı:</strong> penceredeki tablo ve sonuçlar, <em>karadelikler.db</em> veritabanı ve <em>data/analiz_raporu.txt</em> dosyası.</p>
 <ol>
-<li><em>main.py</em> programı başlatır; Ctrl+C’ye basılırsa program hata yığını göstermeden kapanır.</li>
+<li><em>main.py</em> pencereyi başlatır; terminalde Ctrl+C’ye basılırsa program hata yığını göstermeden kapanır.</li>
 <li>CSV dosyası UTF-8 olarak açılır; ayırıcı (virgül ya da Excel’in noktalı virgülü) ilk satırdan anlaşılır ve başlık kontrol edilir.</li>
 <li>Boş satırlar atlanır; diğer her satırdan bir <em>Karadelik</em> nesnesi oluşturulmaya çalışılır. Sütun sayısı 4 değilse, ad boşsa, kütle ya da uzaklık sonlu ve pozitif bir sayı değilse, kütle 10¹² Güneş kütlesini aşıyorsa ya da ad tekrar ediyorsa satır, numarası ve nedeniyle hata listesine eklenir; döngü sonraki satıra geçer.</li>
 <li>Geçerli nesnede kütle kilograma çevrilir ve olay ufku <em>Rs = 2GM / c²</em> ile km olarak saklanır. Tür kütleden belirlenir: Yıldızsal &lt; 100 ≤ Orta Kütleli &lt; 100.000 ≤ Süper Kütleli.</li>
 <li>Kayıtlar SQLite’a <em>INSERT OR IGNORE</em> ile eklenir ve veritabanındakilerle birleştirilir; veritabanı açılamazsa yalnızca CSV kullanılır.</li>
-<li>Hatalar ekrana yazılır ve menü gösterilir. 0 girilene kadar seçilen işlem (1–9) yapılır; geçersiz seçimde uyarı verilir.</li>
+<li>Pencere açılır: kayıtlar tabloda, hatalar sonuç alanında gösterilir. Pencere kapanana kadar program düğmelere basılmasını bekler (olay güdümlü); basılan düğmenin işlemi yapılır, hatalı girişte uyarı penceresi açılır.</li>
 <li><em>k-NN</em>: Uzaklık <em>|log10(m₁) − log10(m₂)|</em> olarak hesaplanır; en yakın 3 komşunun çoğunluk türü seçilir, eşitlikte en yakın komşunun türü kullanılır. Doğruluk, her kaydın sırayla eğitimden çıkarıldığı leave-one-out yöntemiyle ölçülür.</li>
 </ol>
 </div>
@@ -123,11 +123,11 @@ pre.terminal .g { color: #fbbf24; }
     nesne, hata ← satırı_karadeliğe_çevir(satır, görülen)
     EĞER hata VARSA hatalar'a ekle; SONRAKİ satıra geç
     görülen'e nesne.ad, kayıtlar'a nesne ekle
-  kayıtları SQLite'a ekle, veritabanıyla birleştir; hataları yaz
-  TEKRARLA
-    menüyü göster; seçim ← klavyeden oku
-    EĞER seçim = 0 İSE döngüden çık
-    EĞER seçim 1–9 arasındaysa işlemi yap, DEĞİLSE uyarı ver
+  kayıtları SQLite'a ekle, veritabanıyla birleştir
+  pencereyi aç; kayıtları tabloya, hataları sonuç alanına yaz
+  TEKRARLA pencere kapanana kadar
+    bir düğmeye basılmasını bekle
+    basılan düğmenin işlemini yap; girdi hatalıysa uyarı göster
 BİTİR
 
 FONKSİYON tahmin_et(örnek, eğitim, k = 3)
@@ -193,18 +193,18 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 <text x="740" y="224">ekle (no + neden)</text>
 <text x="200" y="301">Kayıtları SQLite’a aktar,</text>
 <text x="200" y="319">veritabanıyla birleştir</text>
-<text x="200" y="373">Hatalı satırları</text>
-<text x="200" y="391">nedenleriyle yaz</text>
-<text x="200" y="458">Menüyü göster,</text>
-<text x="200" y="476">seçimi al</text>
-<text x="200" y="555">Seçim 0 mı?</text>
+<text x="200" y="373">Pencereyi aç; tabloyu</text>
+<text x="200" y="391">ve hataları göster</text>
+<text x="200" y="458">Düğmeye basılmasını</text>
+<text x="200" y="476">bekle</text>
+<text x="200" y="555">Pencere kapandı mı?</text>
 <text x="200" y="645" font-weight="bold">Bitir</text>
-<text x="500" y="546">Seçim 1–9</text>
-<text x="500" y="564">arasında mı?</text>
-<text x="725" y="546">Seçilen</text>
-<text x="725" y="564">işlemi yap</text>
-<text x="500" y="638">Geçersiz seçim</text>
-<text x="500" y="656">uyarısı</text>
+<text x="500" y="546">Girdi ve seçim</text>
+<text x="500" y="564">geçerli mi?</text>
+<text x="725" y="546">İşlemi yap,</text>
+<text x="725" y="564">sonucu yaz</text>
+<text x="500" y="638">Uyarı penceresi</text>
+<text x="500" y="656">göster</text>
 </g>
 <g font-size="13" fill="#64748b">
 <text x="349" y="202" text-anchor="middle">Evet</text>
@@ -216,70 +216,97 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 <text x="641" y="542" text-anchor="middle">Evet</text>
 <text x="508" y="610">Hayır</text>
 <text x="600" y="55" text-anchor="middle">sonraki satır</text>
-<text x="560" y="413">menüye dön</text>
+<text x="545" y="413">beklemeye dön</text>
 </g>
 </svg>
 </div>
-<div class="altyazi">Şekil 1. Programın ana akışı: üstte CSV satır döngüsü, altta menü döngüsü (başla/bitir, girdi/çıktı, işlem ve karar şekilleriyle).</div>
+<div class="altyazi">Şekil 1. Programın ana akışı: üstte CSV satır döngüsü, altta pencerenin olay döngüsü (başla/bitir, girdi/çıktı, işlem ve karar şekilleriyle).</div>
 </div>
 
 <div class="sayfa">
 <h2>7. UML Sınıf Diyagramı</h2>
 <div class="sekil">
-<svg width="453pt" height="220pt" viewBox="0 0 640 310" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="14" fill="#1e2a38">
+<svg width="470pt" height="250pt" viewBox="0 0 748 398" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="14" fill="#1e2a38">
 <defs>
 <marker id="acik" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L11,6 L0,12" fill="none" stroke="#1e2a38" stroke-width="1.5"/></marker>
 </defs>
 <g stroke="#1e2a38" stroke-width="1.6">
-<rect x="10" y="10" width="280" height="288" fill="#f8fafc"/>
-<rect x="10" y="10" width="280" height="44" fill="#1d4ed8"/>
-<line x1="10" y1="186" x2="290" y2="186"/>
-<rect x="350" y="10" width="280" height="288" fill="#f8fafc"/>
-<rect x="350" y="10" width="280" height="44" fill="#1d4ed8"/>
-<line x1="350" y1="126" x2="630" y2="126"/>
+<rect x="10" y="40" width="254" height="312" fill="#f8fafc"/>
+<rect x="10" y="40" width="254" height="44" fill="#1d4ed8"/>
+<line x1="10" y1="170" x2="264" y2="170"/>
+<rect x="290" y="40" width="210" height="312" fill="#f8fafc"/>
+<rect x="290" y="40" width="210" height="44" fill="#1d4ed8"/>
+<line x1="290" y1="216" x2="500" y2="216"/>
+<rect x="526" y="40" width="212" height="312" fill="#f8fafc"/>
+<rect x="526" y="40" width="212" height="44" fill="#1d4ed8"/>
+<line x1="526" y1="156" x2="738" y2="156"/>
 </g>
-<line x1="350" y1="150" x2="292" y2="150" stroke="#1e2a38" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#acik)"/>
+<g fill="none" stroke="#1e2a38" stroke-width="1.6">
+<polyline points="137,40 137,24 632,24 632,39" marker-end="url(#acik)"/>
+<polyline points="137,352 137,372 375,372 375,353" marker-end="url(#acik)"/>
+<polyline points="632,352 632,372 415,372 415,353" stroke-dasharray="6 4" marker-end="url(#acik)"/>
+</g>
 <g text-anchor="middle">
-<text x="150" y="28" font-size="12" font-style="italic">«sınıf»</text>
-<text x="150" y="47" font-size="16" font-weight="bold" fill="#ffffff">Karadelik</text>
-<text x="490" y="28" font-size="12" font-style="italic">«sınıf»</text>
-<text x="490" y="47" font-size="16" font-weight="bold" fill="#ffffff">Veritabani</text>
-<text x="320" y="141" font-size="12" fill="#64748b">«oluşturur»</text>
+<text x="137" y="58" font-size="12" font-style="italic" fill="#dbeafe">«sınıf»</text>
+<text x="137" y="77" font-size="16" font-weight="bold" fill="#ffffff">KaradelikPenceresi</text>
+<text x="395" y="58" font-size="12" font-style="italic" fill="#dbeafe">«sınıf»</text>
+<text x="395" y="77" font-size="16" font-weight="bold" fill="#ffffff">Karadelik</text>
+<text x="632" y="58" font-size="12" font-style="italic" fill="#dbeafe">«sınıf»</text>
+<text x="632" y="77" font-size="16" font-weight="bold" fill="#ffffff">Veritabani</text>
+<g font-size="12" fill="#64748b">
+<text x="395" y="16">kullanır (0..1)</text>
+<text x="256" y="389">listede tutar (*)</text>
+<text x="523" y="389">«oluşturur»</text>
+</g>
 </g>
 <g>
-<text x="22" y="74">+ isim: str</text>
-<text x="22" y="94">+ kutle_gunes: float</text>
-<text x="22" y="114">+ uzaklik_isik_yili: float</text>
-<text x="22" y="134">+ galaksi: str</text>
-<text x="22" y="154">+ kutle_kg: float</text>
-<text x="22" y="174">+ olay_ufku_km: float</text>
-<text x="22" y="206">+ __init__(isim, kutle_gunes,</text>
-<text x="22" y="226">      uzaklik_isik_yili, galaksi)</text>
-<text x="22" y="246">+ tur_belirle(): str</text>
-<text x="22" y="266">+ olay_ufku_hesapla(): float</text>
-<text x="22" y="286">+ kayit_degerleri(): list</text>
-<text x="362" y="74">+ db_yolu: str</text>
-<text x="362" y="94" fill="#64748b">- _memory_baglantisi</text>
-<text x="362" y="114" fill="#64748b">- _memory_kapandi: bool</text>
-<text x="362" y="146">+ __init__(db_yolu)</text>
-<text x="362" y="164">+ tablo_olustur()</text>
-<text x="362" y="182">+ kayit_ekle(karadelik): bool</text>
-<text x="362" y="200">+ toplu_kayit_ekle(karadelikler): int</text>
-<text x="362" y="218">+ verileri_oku(): list</text>
-<text x="362" y="236">+ kayit_sil(isim): bool</text>
-<text x="362" y="254">+ kapat()</text>
-<text x="362" y="272" fill="#64748b">- _baglanti_ac()</text>
-<text x="362" y="290" fill="#64748b">- _baglantiyi_kapat(baglanti)</text>
+<text x="22" y="104">+ pencere: tk.Tk</text>
+<text x="22" y="122">+ veriler, gosterilen, hatalar: list</text>
+<text x="22" y="140">+ veritabani: Veritabani</text>
+<text x="22" y="158">+ tablo, arama, sonuc, …: bileşen</text>
+<text x="22" y="190">+ __init__(pencere)</text>
+<text x="22" y="208">+ ara_ve_filtrele(), sirala()</text>
+<text x="22" y="226">+ istatistik_goster(), knn_testi()</text>
+<text x="22" y="244">+ simulasyon(), yeni_kayit_ekle()</text>
+<text x="22" y="262">+ secili_kaydi_sil(), rapor_kaydet()</text>
+<text x="22" y="280" fill="#64748b">- _ust_cubugu_kur(), _yaz(satirlar)</text>
+<text x="22" y="298" fill="#64748b">- _tabloyu_kur(), _secili_kayit()</text>
+<text x="22" y="316" fill="#64748b">- _alt_bolumu_kur(), _hata_goster()</text>
+<text x="22" y="334" fill="#64748b">- _tabloyu_doldur(kayitlar)</text>
+<text x="302" y="104">+ isim: str</text>
+<text x="302" y="124">+ kutle_gunes: float</text>
+<text x="302" y="144">+ uzaklik_isik_yili: float</text>
+<text x="302" y="164">+ galaksi: str</text>
+<text x="302" y="184">+ kutle_kg: float</text>
+<text x="302" y="204">+ olay_ufku_km: float</text>
+<text x="302" y="236">+ __init__(isim, kutle_gunes,</text>
+<text x="302" y="256">      uzaklik_isik_yili, galaksi)</text>
+<text x="302" y="276">+ tur_belirle(): str</text>
+<text x="302" y="296">+ olay_ufku_hesapla(): float</text>
+<text x="302" y="316">+ kayit_degerleri(): list</text>
+<text x="538" y="104">+ db_yolu: str</text>
+<text x="538" y="124" fill="#64748b">- _memory_baglantisi</text>
+<text x="538" y="144" fill="#64748b">- _memory_kapandi: bool</text>
+<text x="538" y="176">+ __init__(db_yolu)</text>
+<text x="538" y="194">+ tablo_olustur()</text>
+<text x="538" y="212">+ kayit_ekle(karadelik): bool</text>
+<text x="538" y="230">+ toplu_kayit_ekle(</text>
+<text x="538" y="248">      karadelikler): int</text>
+<text x="538" y="266">+ verileri_oku(): list</text>
+<text x="538" y="284">+ kayit_sil(isim): bool</text>
+<text x="538" y="302">+ kapat()</text>
+<text x="538" y="320" fill="#64748b">- _baglanti_ac()</text>
+<text x="538" y="338" fill="#64748b">- _baglantiyi_kapat(baglanti)</text>
 </g>
 </svg>
 </div>
-<div class="altyazi">Şekil 2. Projedeki iki sınıf. <em>Veritabani.verileri_oku()</em> her satırdan bir <em>Karadelik</em> nesnesi oluşturur; <em>kayit_ekle()</em> bir <em>Karadelik</em> nesnesi alır. (+ dışarıdan kullanılan üye, − sınıf içi yardımcı)</div>
-<p><em>Karadelik</em> sınıfı dört temel bilgiyi (<em>isim</em>, <em>kütle</em>, <em>uzaklık</em>, <em>galaksi</em>) tutar. Kurucu metot değerleri doğrular, kütleyi kilograma çevirir ve olay ufkunu bir kez hesaplayıp <em>olay_ufku_km</em> niteliğinde saklar; tür, <em>tur_belirle()</em> ile kütleden hesaplanır. <em>Veritabani</em> sınıfı SQLite bağlantısını yönetir. Diğer modüller fonksiyonlardan oluşur; bağımlılık tek yönlüdür:</p>
+<div class="altyazi">Şekil 2. Projedeki üç sınıf. <em>KaradelikPenceresi</em> bir <em>Veritabani</em> nesnesi kullanır ve <em>Karadelik</em> nesnelerini listede tutar; <em>Veritabani.verileri_oku()</em> her satırdan bir <em>Karadelik</em> oluşturur. (+ dışarıdan kullanılan üye, − sınıf içi yardımcı)</div>
+<p><em>Karadelik</em> sınıfı dört temel bilgiyi (<em>isim</em>, <em>kütle</em>, <em>uzaklık</em>, <em>galaksi</em>) tutar. Kurucu metot değerleri doğrular, kütleyi kilograma çevirir ve olay ufkunu bir kez hesaplayıp <em>olay_ufku_km</em> niteliğinde saklar; tür, <em>tur_belirle()</em> ile kütleden hesaplanır. <em>Veritabani</em> sınıfı SQLite bağlantısını yönetir. <em>KaradelikPenceresi</em> pencereyi kurar ve her düğmeye bir metodunu bağlar. Diğer modüller fonksiyonlardan oluşur; bağımlılık tek yönlüdür:</p>
 <table>
 <tr><th style="width:21%">Modül</th><th>Fonksiyonlar</th><th style="width:29%">Sınıflarla ilişkisi</th></tr>
 <tr><td><em>main.py</em></td><td><em>main()</em></td><td><em>arayuz</em> modülünü başlatır</td></tr>
-<tr><td><em>arayuz.py</em></td><td><em>arayuzu_baslat()</em>; iç yardımcılar: <em>_verileri_yukle</em>, <em>_veritabanini_hazirla</em>, <em>_verileri_birlestir</em>, <em>_menu_goster</em>, <em>_listele</em>, <em>_sirala</em>, <em>_ara_ve_filtrele</em>, <em>_istatistik_yaz</em>, <em>_yaklasma_simulasyonu</em>, <em>_karadelik_sec</em>, <em>_yeni_karadelik_ekle</em>, <em>_eklenen_kaydi_sil</em>, <em>_knn_testi</em>, <em>_rapor_disa_aktar</em>, <em>_secenegi_calistir</em></td><td><em>Veritabani</em> nesnesi oluşturur; yeni kayıtta <em>Karadelik</em> nesnesi oluşturur</td></tr>
-<tr><td><em>veri_islemleri.py</em></td><td><em>csv_oku</em>, <em>_satiri_karadelige_cevir</em>, <em>tekrar_var_mi</em>, <em>_alan_degeri</em>, <em>secim_sirala</em>, <em>ara</em>, <em>filtrele</em>, <em>istatistik_hesapla</em>, <em>sayi_yaz</em>, <em>_satiri_hizala</em>, <em>tablo_olustur</em></td><td>CSV satırlarından <em>Karadelik</em> nesneleri oluşturur</td></tr>
+<tr><td><em>arayuz.py</em></td><td><em>arayuzu_baslat()</em>, <em>KaradelikPenceresi</em> sınıfı; yardımcılar: <em>_verileri_birlestir</em>, <em>_verileri_yukle</em>, <em>_istatistik_metni</em>, <em>_knn_metni</em>, <em>_simulasyon_metni</em>, <em>_raporu_yaz</em>, <em>_dugme</em></td><td><em>Veritabani</em> nesnesi kullanır; formdan <em>Karadelik</em> nesnesi oluşturur</td></tr>
+<tr><td><em>veri_islemleri.py</em></td><td><em>csv_oku</em>, <em>_satiri_karadelige_cevir</em>, <em>tekrar_var_mi</em>, <em>_alan_degeri</em>, <em>secim_sirala</em>, <em>ara</em>, <em>filtrele</em>, <em>istatistik_hesapla</em>, <em>sayi_yaz</em>, <em>_satiri_hizala</em>, <em>kayit_hucreleri</em>, <em>tablo_olustur</em></td><td>CSV satırlarından <em>Karadelik</em> nesneleri oluşturur</td></tr>
 <tr><td><em>yapay_zeka.py</em></td><td><em>tahmin_et</em>, <em>dogruluk_testi</em>, <em>_kutle_al</em>, <em>_uzakligi_al</em>, <em>en_sik_tur_dogrulugu</em></td><td><em>Karadelik</em> kütlesi ve türünü kullanır</td></tr>
 <tr><td><em>karadelik.py</em></td><td><em>_pozitif_sayi</em> ve <em>Karadelik</em> sınıfı</td><td>Bağımsız modül</td></tr>
 <tr><td><em>veritabani.py</em></td><td><em>Veritabani</em> sınıfı</td><td><em>verileri_oku()</em> <em>Karadelik</em> üretir</td></tr>
@@ -290,7 +317,7 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 <h2>8. Görev Dağılımı</h2>
 <table>
 <tr><th style="width:20%">Üye</th><th style="width:44%">Sorumlu olduğu bölüm / modül</th><th>Kullandığı teknoloji ve yapılar</th></tr>
-<tr><td rowspan="6">Dilara Gedük (265815041)</td><td><em>main.py</em>, <em>arayuz.py</em>: menü, girdiler, simülasyon, rapor</td><td><em>input/print</em>, sözlük, <em>try/except</em>, dosya yazma</td></tr>
+<tr><td rowspan="6">Dilara Gedük (265815041)</td><td><em>main.py</em>, <em>arayuz.py</em>: pencere, düğmeler, simülasyon, rapor</td><td><em>tkinter</em> (ttk, messagebox), sınıf, <em>try/except</em>, dosya yazma</td></tr>
 <tr><td><em>karadelik.py</em>: sınıf, doğrulama, tür, olay ufku</td><td>sınıf ve nesne, <em>math</em>, <em>ValueError</em></td></tr>
 <tr><td><em>veri_islemleri.py</em>: CSV, Selection Sort, arama, istatistik</td><td><em>csv</em>, liste/küme/sözlük, <em>try/except</em></td></tr>
 <tr><td><em>veritabani.py</em>: <em>Veritabani</em> sınıfı</td><td><em>sqlite3</em>, SQL sorguları</td></tr>
@@ -301,24 +328,9 @@ FONKSİYON tahmin_et(örnek, eğitim, k = 3)
 
 <h2>9. Sonuç</h2>
 <h3>Projenin çıktısı</h3>
-<pre class="terminal">&gt; python main.py
-7 hatalı veya tekrarlı CSV satırı atlandı:
-  - Satır 26: Karadeliğin adı boş olamaz.
-  - Satır 27: Kütle sıfırdan büyük ve sonlu olmalıdır.
-  …
-  - Satır 31: 'Cygnus X-1' tekrarlanıyor.
-  - Satır 32: Uzaklık sayısal olmalıdır.
-| Geçerli kayıt: 34  |  Atlanan CSV satırı: 7                |
-Seçimin [0-9]: 4
-Toplam kayıt: 34
-Ortalama kütle: 3.262.889.201,09 Güneş kütlesi
-Medyan kütle: 11,80 Güneş kütlesi
-Seçimin [0-9]: 7
-k-NN doğruluğu: 33/34 (%97,1)
-  Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
-Karşılaştırma: hep en sık türü söyleyen basit tahmin 21/34 (%61,8) doğru.</pre>
-<div class="altyazi">Şekil 3. Konsol çıktısından seçilmiş satırlar (7 hatanın 4’ü ve menü kısaltıldı).</div>
-<p>Program 34 geçerli kaydı işledi ve bilerek eklenen 7 hatalı satırın hepsini yakaladı. k-NN 33/34 (%97,1) doğru sınıflandırdı; hep en sık türü söyleyen basit tahmin 21/34’te (%61,8) kalıyor.</p>
+<div class="sekil"><img src="pencere_knn.png" alt="Karadelik Analiz Sistemi penceresi" style="width:82%; border:0.75pt solid #cbd5e1;"></div>
+<div class="altyazi">Şekil 3. Program penceresi: tablo kütleye göre azalan sıralandı, sonuç alanında k-NN testinin çıktısı var.</div>
+<p>Program 34 geçerli kaydı tabloya aldı; bilerek eklenen 7 hatalı satırın hepsini numarası ve nedeniyle sonuç alanına yazdı. Ortalama kütle 3.262.889.201,09, medyan 11,80 Güneş kütlesi. k-NN 33/34 (%97,1) doğru sınıflandırdı (tek hata <em>M82 X-1</em>); en sık türü söyleyen basit tahmin 21/34’te (%61,8) kalıyor.</p>
 <h3>Karşılaşılan zorluklar</h3>
 <ul>
 <li>Büyük sayılar: sonuçlar bilinen değerlerle doğrulandı (1 Güneş kütlesi → 2,95 km).</li>

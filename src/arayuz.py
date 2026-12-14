@@ -30,6 +30,7 @@ SIRALAMA_SECENEKLERI = {
 }
 YAKLASMA_KATSAYILARI = (3.0, 2.0, 1.5, 1.0, 0.5)
 FORM_ALANLARI = ("Ad", "Kütle (Güneş)", "Uzaklık (ışık yılı)", "Galaksi")
+SUTUN_GENISLIKLERI = {"No": 45, "Tür": 110, "Olay ufku (km)": 210}
 
 
 def _verileri_birlestir(csv_verileri, db_verileri):
@@ -197,11 +198,12 @@ class KaradelikPenceresi:
         cerceve = ttk.Frame(self.pencere, padding=(8, 0))
         cerceve.pack(fill="both", expand=True)
         self.tablo = ttk.Treeview(
-            cerceve, columns=TABLO_BASLIKLARI, show="headings", height=13
+            cerceve, columns=TABLO_BASLIKLARI, show="headings", height=10
         )
         for baslik in TABLO_BASLIKLARI:
             self.tablo.heading(baslik, text=baslik, anchor="w")
-            self.tablo.column(baslik, width=45 if baslik == "No" else 160)
+            genislik = SUTUN_GENISLIKLERI.get(baslik, 160)
+            self.tablo.column(baslik, width=genislik)
         kaydirma = ttk.Scrollbar(
             cerceve, orient="vertical", command=self.tablo.yview
         )

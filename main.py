@@ -5,6 +5,7 @@ from src.arayuz import arayuzu_baslat
 
 def main():
     """Programı başlatır; Ctrl+C ile çıkışta hata yığını göstermez."""
+    print("Karadelik Analiz Sistemi'ne hoş geldiniz!")
     try:
         arayuzu_baslat()
     except KeyboardInterrupt:

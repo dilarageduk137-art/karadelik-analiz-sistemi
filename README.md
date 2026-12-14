@@ -1,20 +1,23 @@
 # Karadelik Analiz Sistemi
 
-Programlama 1 dönem sonu projesi. Karadelik verilerini CSV'den okur, doğrular, sınıflandırır ve Schwarzschild olay ufkunu hesaplar.
+Programlama 1 dönem sonu projesi. Karadelik verilerini CSV'den okur, doğrular, sınıflandırır ve Schwarzschild olay ufkunu hesaplar. Bütün işlemler tek bir pencereden yapılır.
+
+![Karadelik Analiz Sistemi penceresi](docs/pencere.png)
 
 ## Gereksinimler ve çalıştırma
 
 - Python 3.10 veya üzeri gerekir.
 - Proje yalnızca Python standart kütüphanesini kullanır; `pip install` gerekmez.
-- Proje klasöründe terminal açıp `python main.py` komutunu çalıştır.
+- Pencere için `tkinter` kullanılır; Windows ve macOS'taki Python kurulumunda hazır gelir, bazı Linux dağıtımlarında `python3-tk` paketi gerekir.
+- Proje klasöründe terminal açıp `python main.py` komutunu çalıştır; program penceresi açılır.
 
 ## Modüller
 
 - `src/karadelik.py`: Karadelik sınıfı, giriş doğrulaması, kütle türü ve olay ufku hesabı.
 - `src/veri_islemleri.py`: CSV doğrulama, tekrar kontrolü, Selection Sort, arama, filtreleme, istatistik ve tablo.
-- `src/veritabani.py`: SQLite tablosu, `INSERT OR IGNORE` ile kayıt ekleme ve kayıtları okuma.
+- `src/veritabani.py`: SQLite tablosu, `INSERT OR IGNORE` ile kayıt ekleme, kayıtları okuma ve silme.
 - `src/yapay_zeka.py`: Dış paket kullanmadan k-en yakın komşu tahmini ve leave-one-out doğruluk ölçümü.
-- `src/arayuz.py`: Konsol menüsü ve 1–9 arasındaki işlemler.
+- `src/arayuz.py`: tkinter penceresi; tablo, arama, sıralama, işlem düğmeleri ve yeni kayıt formu.
 - `main.py`: Programın başlangıç noktası.
 
 ## Veri ve sınıflandırma
@@ -27,22 +30,15 @@ CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Ayır�
 - Kabul edilen en yüksek kütle: 1.000.000.000.000 Güneş kütlesi.
 - Olay ufku yarıçapı: `Rs = 2GM / c²`.
 
-## Menü
+## Pencere
 
-~~~text
-1. Karadelikleri listele
-2. Selection Sort ile sırala
-3. Ad/galaksi ara veya türe göre filtrele
-4. İstatistikleri göster
-5. Olay ufkuna yaklaşma simülasyonu
-6. Yeni karadelik kaydet (türü k-NN ile de tahmin edilir)
-7. k-NN doğruluk testi
-8. Metin raporu dışa aktar
-9. Eklenen kaydı sil
-0. Çıkış
-~~~
+- **Üst çubuk:** ad veya galaksiye göre arama, türe göre filtre (`Ara / filtrele`); alan seçip `Azalan` kutusuyla Selection Sort sıralaması (`Sırala`).
+- **Tablo:** kayıtlar sıra numarasıyla listelenir; simülasyon ve silme için satır tablodan seçilir.
+- **Düğmeler:** `İstatistik`, `k-NN testi`, `Yaklaşma simülasyonu` (seçili karadelik), `Seçili kaydı sil`, `Raporu kaydet`.
+- **Yeni karadelik formu:** ad, kütle, uzaklık ve galaksi girilip `Kaydet` düğmesine basılır; türü k-NN ile de tahmin edilir. Hatalı girişte uyarı penceresi açılır, program kapanmaz.
+- **Sonuç alanı ve durum satırı:** işlemlerin çıktısı ve gösterilen/geçerli/atlanan kayıt sayıları.
 
-Yeni kayıtlar `karadelikler.db` dosyasına yazılır; 9. seçenek yalnızca bu sonradan eklenen kayıtları siler, CSV'deki kayıtlara dokunmaz. Rapor `data/analiz_raporu.txt` konumuna kaydedilir. Bu iki dosya uygulama tarafından üretilir ve Git'e eklenmemelidir.
+Yeni kayıtlar `karadelikler.db` dosyasına yazılır; `Seçili kaydı sil` düğmesi yalnızca bu sonradan eklenen kayıtları siler, CSV'deki kayıtlara dokunmaz. Rapor `data/analiz_raporu.txt` konumuna kaydedilir. Bu iki dosya uygulama tarafından üretilir ve Git'e eklenmemelidir.
 
 ## Ekip ve görevler
 
@@ -54,12 +50,14 @@ Bireysel proje; tüm bölümlerin sorumlusu **Dilara Gedük**'tür.
 | `src/veri_islemleri.py` | `csv` modülü, try/except, Selection Sort, istatistik |
 | `src/veritabani.py` | SQLite (`sqlite3` modülü), SQL sorguları |
 | `src/yapay_zeka.py` | Harici kütüphanesiz k-NN, leave-one-out doğruluk testi |
-| `src/arayuz.py`, `main.py` | Konsol menüsü, girdi doğrulama, dosyaya rapor yazma |
+| `src/arayuz.py`, `main.py` | tkinter penceresi (`ttk.Treeview` tablo, düğmeler, form), `messagebox` uyarıları, dosyaya rapor yazma |
 
 ## Örnek çıktı
 
+Pencerenin sonuç alanında görünen metinler:
+
 ~~~text
-7 hatalı veya tekrarlı CSV satırı atlandı:
+7 hatalı CSV satırı atlandı:
   - Satır 26: Karadeliğin adı boş olamaz.
   - Satır 27: Kütle sıfırdan büyük ve sonlu olmalıdır.
   - Satır 28: Kütle sayısal olmalıdır.
@@ -68,7 +66,7 @@ Bireysel proje; tüm bölümlerin sorumlusu **Dilara Gedük**'tür.
   - Satır 31: 'Cygnus X-1' tekrarlanıyor.
   - Satır 32: Uzaklık sayısal olmalıdır.
 
-Seçimin [0-9]: 4
+[İstatistik]
 Toplam kayıt: 34
 Ortalama kütle: 3.262.889.201,09 Güneş kütlesi
 Medyan kütle: 11,80 Güneş kütlesi
@@ -79,10 +77,11 @@ Tür dağılımı:
   Orta Kütleli: 4
   Süper Kütleli: 9
 
-Seçimin [0-9]: 7
+[k-NN testi]
 k-NN doğruluğu: 33/34 (%97,1)
   Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
 Karşılaştırma: hep en sık türü söyleyen basit tahmin 21/34 (%61,8) doğru.
+Test, her kaydı sırayla eğitimden çıkararak yapılır.
 ~~~
 
 ## Belgeler

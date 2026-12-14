@@ -308,9 +308,8 @@ class KaradelikPenceresi:
         except ValueError as hata:
             messagebox.showerror("Kayıt eklenmedi", str(hata))
             return
-        if tekrar_var_mi(self.veriler, karadelik) or not (
-            self.veritabani.kayit_ekle(karadelik)
-        ):
+        tekrar = tekrar_var_mi(self.veriler, karadelik)
+        if tekrar or not self.veritabani.kayit_ekle(karadelik):
             messagebox.showerror("Kayıt eklenmedi", "Bu ad zaten kayıtlı.")
             return
         tahmin = tahmin_et(karadelik, self.veriler) if self.veriler else "yok"
@@ -329,9 +328,8 @@ class KaradelikPenceresi:
         if karadelik is None:
             return
         csv_isimleri = {item.isim.casefold() for item in csv_oku()[0]}
-        if self.veritabani is None or karadelik.isim.casefold() in (
-            csv_isimleri
-        ):
+        csvde_var = karadelik.isim.casefold() in csv_isimleri
+        if self.veritabani is None or csvde_var:
             messagebox.showinfo(
                 "Silinmedi", "Yalnızca sonradan eklenen kayıtlar silinir."
             )

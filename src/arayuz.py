@@ -29,6 +29,13 @@ SIRALAMA_SECENEKLERI = {
     "Olay ufku": "olay_ufku_km",
 }
 YAKLASMA_KATSAYILARI = (3.0, 2.0, 1.5, 1.0, 0.5)
+# Tanıdık uzunluklar (km), küçükten büyüğe sıralı.
+OLCEKLER = (
+    ("Everest Dağı'nın yüksekliğinin", 8.849),
+    ("Dünya'nın yarıçapının", 6_371.0),
+    ("Güneş'in yarıçapının", 695_700.0),
+    ("Dünya ile Güneş arasındaki uzaklığın", 149_597_870.7),
+)
 FORM_ALANLARI = ("Ad", "Kütle (Güneş)", "Uzaklık (ışık yılı)", "Galaksi")
 SUTUN_GENISLIKLERI = {"No": 45, "Tür": 110, "Olay ufku (km)": 210}
 
@@ -108,6 +115,7 @@ def _simulasyon_metni(karadelik):
     olay_ufku = karadelik.olay_ufku_km
     satirlar = [
         f"{karadelik.isim} için olay ufku: {sayi_yaz(olay_ufku)} km",
+        _olcek_metni(olay_ufku),
         "Cisim olay ufkuna doğru yaklaşıyor:",
     ]
     for katsayi in YAKLASMA_KATSAYILARI:
@@ -119,6 +127,15 @@ def _simulasyon_metni(karadelik):
             durum = "olay ufkunun içinde"
         satirlar.append(f"  {sayi_yaz(katsayi * olay_ufku)} km: {durum}")
     return satirlar
+
+
+def _olcek_metni(olay_ufku_km):
+    """Olay ufkunu, kendinden küçük en büyük tanıdık uzunlukla kıyaslar."""
+    ad, uzunluk = OLCEKLER[0]
+    for aday_ad, aday_uzunluk in OLCEKLER:
+        if olay_ufku_km >= aday_uzunluk:
+            ad, uzunluk = aday_ad, aday_uzunluk
+    return f"Ölçek: {ad} {sayi_yaz(olay_ufku_km / uzunluk)} katı."
 
 
 def _raporu_yaz(veriler, hatalar):

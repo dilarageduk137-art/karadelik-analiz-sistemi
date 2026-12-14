@@ -14,6 +14,10 @@ SIRALAMA_ALANLARI = (
     "tur",
 )
 CSV_BASLIKLARI = ["isim", "kutle_gunes", "uzaklik_isik_yili", "galaksi"]
+TABLO_BASLIKLARI = (
+    "No", "İsim", "Kütle (Güneş)", "Tür", "Uzaklık (ışık yılı)",
+    "Olay ufku (km)", "Galaksi",
+)
 
 
 def _satiri_karadelige_cevir(satir_no, satir, gorulen_isimler):
@@ -228,26 +232,27 @@ def _satiri_hizala(degerler, genislikler):
     return " | ".join(parcalar)
 
 
+def kayit_hucreleri(sira, item):
+    """Bir kaydın tablo hücrelerini sıra numarasıyla birlikte metne çevirir."""
+    return [
+        str(sira),
+        item.isim,
+        sayi_yaz(item.kutle_gunes),
+        item.tur_belirle(),
+        sayi_yaz(item.uzaklik_isik_yili),
+        sayi_yaz(item.olay_ufku_km, 6),
+        item.galaksi,
+    ]
+
+
 def tablo_olustur(veriler):
     """Karadelikleri okunabilir, sabit genişlikli metin tablosuna çevirir."""
-    basliklar = [
-        "No", "İsim", "Kütle (Güneş)", "Tür", "Uzaklık (ışık yılı)",
-        "Olay ufku (km)", "Galaksi",
-    ]
     satirlar = []
     for sira, item in enumerate(veriler, start=1):
-        satirlar.append([
-            str(sira),
-            item.isim,
-            sayi_yaz(item.kutle_gunes),
-            item.tur_belirle(),
-            sayi_yaz(item.uzaklik_isik_yili),
-            sayi_yaz(item.olay_ufku_km, 6),
-            item.galaksi,
-        ])
+        satirlar.append(kayit_hucreleri(sira, item))
 
     genislikler = []
-    for indeks, baslik in enumerate(basliklar):
+    for indeks, baslik in enumerate(TABLO_BASLIKLARI):
         genislik = len(baslik)
         for satir in satirlar:
             genislik = max(genislik, len(satir[indeks]))
@@ -256,7 +261,7 @@ def tablo_olustur(veriler):
     for genislik in genislikler:
         cizgiler.append("-" * genislik)
     tablo_satirlari = [
-        _satiri_hizala(basliklar, genislikler),
+        _satiri_hizala(TABLO_BASLIKLARI, genislikler),
         "-+-".join(cizgiler),
     ]
     for satir in satirlar:

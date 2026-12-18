@@ -22,7 +22,7 @@ Programlama 1 dönem sonu projesi. Karadelik verilerini CSV'den okur, doğrular,
 
 ## Veri ve sınıflandırma
 
-CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Ayırıcı virgül ya da Türkçe Excel'in kullandığı noktalı virgül olabilir; boş satırlar atlanır. Örnek CSV'de 34 geçerli kayıt ve doğrulama amacıyla bilerek bırakılmış 7 hatalı/tekrarlı satır bulunur; uygulama hatalı satırları atlar ve nedenlerini bildirir, kaynak dosyayı değiştirmez. 34 geçerli kaydın kaynakları, yaklaşık değerleri ve ölçüm belirsizlikleri [veri kaynakları belgesinde](docs/VERI_KAYNAKLARI.md) açıklanmıştır.
+CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Ayırıcı virgül ya da Türkçe Excel'in kullandığı noktalı virgül olabilir; boş satırlar atlanır. Örnek CSV'de 40 geçerli kayıt ve doğrulama amacıyla bilerek bırakılmış 7 hatalı/tekrarlı satır bulunur; uygulama hatalı satırları atlar ve nedenlerini bildirir, kaynak dosyayı değiştirmez. 40 geçerli kaydın kaynakları, yaklaşık değerleri ve ölçüm belirsizlikleri [veri kaynakları belgesinde](docs/VERI_KAYNAKLARI.md) açıklanmıştır.
 
 - Yıldızsal: 100 Güneş kütlesinden az.
 - Orta Kütleli: 100 ile 100.000 Güneş kütlesi arası; 100 dahildir, 100.000 dahil değildir.
@@ -67,20 +67,21 @@ Pencerenin sonuç alanında görünen metinler:
   - Satır 32: Uzaklık sayısal olmalıdır.
 
 [İstatistik]
-Toplam kayıt: 34
-Ortalama kütle: 3.262.889.201,09 Güneş kütlesi
-Medyan kütle: 11,80 Güneş kütlesi
+Toplam kayıt: 40
+Ortalama kütle: 2.773.455.827,87 Güneş kütlesi
+Medyan kütle: 17,82 Güneş kütlesi
 En küçük kütle: 3,97
 En büyük kütle: 40.700.000.000,00
 Tür dağılımı:
-  Yıldızsal: 21
-  Orta Kütleli: 4
+  Yıldızsal: 25
+  Orta Kütleli: 6
   Süper Kütleli: 9
 
 [k-NN testi]
-k-NN doğruluğu: 33/34 (%97,1)
-  Yanlış tahmin: M82 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
-Karşılaştırma: hep en sık türü söyleyen basit tahmin 21/34 (%61,8) doğru.
+k-NN doğruluğu: 38/40 (%95,0)
+  Yanlış tahmin: NGC 1313 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
+  Yanlış tahmin: NGC 5408 X-1 (gerçek: Orta Kütleli, model: Yıldızsal)
+Karşılaştırma: hep en sık türü söyleyen basit tahmin 25/40 (%62,5) doğru.
 Test, her kaydı sırayla eğitimden çıkararak yapılır.
 ~~~
 

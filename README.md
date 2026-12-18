@@ -89,6 +89,3 @@ Test, her kaydı sırayla eğitimden çıkararak yapılır.
 - [Veri kaynakları ve değer notları](docs/VERI_KAYNAKLARI.md)
 - [Mimari açıklaması](docs/MIMARI.md)
 - [Mimari diyagramı (SVG)](docs/karadelik_mimarisi.svg)
-- [Proje raporu (PDF)](docs/karadelik_analiz_sistemi_raporu.pdf)
-- [Raporun HTML kaynağı](docs/karadelik_analiz_sistemi_raporu.html)
-- [Sunum (PDF)](docs/karadelik_analiz_sistemi_sunum.pdf)

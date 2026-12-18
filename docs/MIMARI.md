@@ -27,4 +27,4 @@ Uygulama altı Python modülünden oluşur. Program tek bir tkinter penceresinde
 4. Listeleme, sıralama, arama, istatistik ve k-NN işlemleri bu kayıtlar üzerinde çalışır.
 5. Program düğmelere basılmasını bekler (olay güdümlü); yeni kayıtlar SQLite'a yazılır, rapor düğmesi metin dosyası üretir.
 
-Ayrıntılar için karadelik_mimarisi.svg ve karadelik_analiz_sistemi_raporu.pdf dosyalarına bakın.
+Modüllerin görsel özeti için karadelik_mimarisi.svg dosyasına bakın.

@@ -27,6 +27,12 @@ Thumbs.db
 # Uygulamanın oluşturduğu rapor
 /data/analiz_raporu.txt
 
+# Rapor ve sunum belgeleri depoda tutulmaz; yalnızca yazılım dosyaları gönderilir
+*.pdf
+*.pptx
+/docs/karadelik_analiz_sistemi_raporu.html
+/docs/pencere_knn.png
+
 # Test çıktıları
 .pytest_cache/
 .coverage

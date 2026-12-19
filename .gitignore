@@ -27,11 +27,12 @@ Thumbs.db
 # Uygulamanın oluşturduğu rapor
 /data/analiz_raporu.txt
 
-# Rapor ve sunum belgeleri depoda tutulmaz; yalnızca yazılım dosyaları gönderilir
-*.pdf
-*.pptx
+# Raporun HTML kaynağı ve görseli depoda tutulmaz; rapor ve sunum PDF'i docs/ klasöründedir (yönerge md. 6 ve 7)
 /docs/karadelik_analiz_sistemi_raporu.html
 /docs/pencere_knn.png
+
+# Canlı demo aksarsa kullanılacak yedek ekran görüntüleri yalnızca yerelde tutulur
+/docs/demo/
 
 # Test çıktıları
 .pytest_cache/

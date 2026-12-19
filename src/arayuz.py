@@ -54,12 +54,12 @@ def _verileri_birlestir(csv_verileri, db_verileri):
 
 
 def _verileri_yukle():
-    """CSV'yi okur, SQLite'a aktarır ve iki kaynağı birleştirir."""
+    """CSV'yi okur, SQLite'taki form kayıtlarıyla birleştirir."""
     csv_verileri, hatalar = csv_oku()
     uyari = ""
     try:
         veritabani = Veritabani()
-        veritabani.toplu_kayit_ekle(csv_verileri)
+        # CSV veritabanına kopyalanmaz: silinen satır geri gelmesin.
         db_verileri = veritabani.verileri_oku()
     except (OSError, sqlite3.Error, ValueError) as hata:
         veritabani, db_verileri = None, []
@@ -320,6 +320,12 @@ class KaradelikPenceresi:
         degerler = []
         for girdi in self.form_girdileri:
             degerler.append(girdi.get())
+        if "." in degerler[1] + degerler[2]:
+            messagebox.showerror(
+                "Kayıt eklenmedi",
+                "Nokta kullanma: 50.000 yerine 50000, 12.5 yerine 12,5 yaz.",
+            )
+            return
         try:
             karadelik = Karadelik(*degerler)
         except ValueError as hata:

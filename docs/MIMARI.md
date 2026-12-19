@@ -12,6 +12,7 @@ Uygulama altı Python modülünden oluşur. Program tek bir tkinter penceresinde
 | src/veri_islemleri.py | CSV, tekrar kontrolü, Selection Sort, arama, filtreleme, istatistik ve tablo. |
 | src/veritabani.py | SQLite tablosu; kayıt ekleme, okuma ve silme. |
 | src/yapay_zeka.py | Harici paket kullanmadan k-NN tahmini ve leave-one-out doğruluk ölçümü. |
+| tests/test_temel.py | Uygulamanın parçası değildir; örnek veri, tür sınırı, Excel CSV'si ve veritabanı için otomatik testler. |
 
 ## Veri dosyaları
 
@@ -27,4 +28,4 @@ Uygulama altı Python modülünden oluşur. Program tek bir tkinter penceresinde
 4. Listeleme, sıralama, arama, istatistik ve k-NN işlemleri bu kayıtlar üzerinde çalışır.
 5. Program düğmelere basılmasını bekler (olay güdümlü); yeni kayıtlar SQLite'a yazılır, rapor düğmesi metin dosyası üretir.
 
-Modüllerin görsel özeti için karadelik_mimarisi.svg dosyasına bakın.
+Ayrıntılar için karadelik_mimarisi.svg ve karadelik_analiz_sistemi_raporu.pdf dosyalarına bakın.

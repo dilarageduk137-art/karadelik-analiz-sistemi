@@ -10,6 +10,7 @@ Programlama 1 dönem sonu projesi. Karadelik verilerini CSV'den okur, doğrular,
 - Proje yalnızca Python standart kütüphanesini kullanır; `pip install` gerekmez.
 - Pencere için `tkinter` kullanılır; Windows ve macOS'taki Python kurulumunda hazır gelir, bazı Linux dağıtımlarında `python3-tk` paketi gerekir.
 - Proje klasöründe terminal açıp `python main.py` komutunu çalıştır; program penceresi açılır.
+- Otomatik testler için aynı klasörde `python -m unittest` komutunu çalıştır (4 test).
 
 ## Modüller
 
@@ -19,10 +20,11 @@ Programlama 1 dönem sonu projesi. Karadelik verilerini CSV'den okur, doğrular,
 - `src/yapay_zeka.py`: Dış paket kullanmadan k-en yakın komşu tahmini ve leave-one-out doğruluk ölçümü.
 - `src/arayuz.py`: tkinter penceresi; tablo, arama, sıralama, işlem düğmeleri ve yeni kayıt formu.
 - `main.py`: Programın başlangıç noktası.
+- `tests/test_temel.py`: Örnek veri, tür sınırı, Excel CSV'si ve veritabanı için otomatik testler.
 
 ## Veri ve sınıflandırma
 
-CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Ayırıcı virgül ya da Türkçe Excel'in kullandığı noktalı virgül olabilir; boş satırlar atlanır. Örnek CSV'de 40 geçerli kayıt ve doğrulama amacıyla bilerek bırakılmış 7 hatalı/tekrarlı satır bulunur; uygulama hatalı satırları atlar ve nedenlerini bildirir, kaynak dosyayı değiştirmez. 40 geçerli kaydın kaynakları, yaklaşık değerleri ve ölçüm belirsizlikleri [veri kaynakları belgesinde](docs/VERI_KAYNAKLARI.md) açıklanmıştır.
+CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Ayırıcı virgül ya da Türkçe Excel'in kullandığı noktalı virgül olabilir; dosya UTF-8 ya da Excel'in Windows-1254 kodlamasıyla kaydedilmiş olabilir; boş satırlar atlanır. Örnek CSV'de 40 geçerli kayıt ve doğrulama amacıyla bilerek bırakılmış 7 hatalı/tekrarlı satır bulunur; uygulama hatalı satırları atlar ve nedenlerini bildirir, kaynak dosyayı değiştirmez. 40 geçerli kaydın kaynakları, yaklaşık değerleri ve ölçüm belirsizlikleri [veri kaynakları belgesinde](docs/VERI_KAYNAKLARI.md) açıklanmıştır.
 
 - Yıldızsal: 100 Güneş kütlesinden az.
 - Orta Kütleli: 100 ile 100.000 Güneş kütlesi arası; 100 dahildir, 100.000 dahil değildir.
@@ -35,10 +37,10 @@ CSV başlığı `isim,kutle_gunes,uzaklik_isik_yili,galaksi` olmalıdır. Ayır�
 - **Üst çubuk:** ad veya galaksiye göre arama, türe göre filtre (`Ara / filtrele`); alan seçip `Azalan` kutusuyla Selection Sort sıralaması (`Sırala`).
 - **Tablo:** kayıtlar sıra numarasıyla listelenir; simülasyon ve silme için satır tablodan seçilir.
 - **Düğmeler:** `İstatistik`, `k-NN testi`, `Yaklaşma simülasyonu` (seçili karadelik; olay ufku Everest, Dünya, Güneş ya da Dünya–Güneş uzaklığıyla kıyaslanır), `Seçili kaydı sil`, `Raporu kaydet`.
-- **Yeni karadelik formu:** ad, kütle, uzaklık ve galaksi girilip `Kaydet` düğmesine basılır; türü k-NN ile de tahmin edilir. Hatalı girişte uyarı penceresi açılır, program kapanmaz.
+- **Yeni karadelik formu:** ad, kütle, uzaklık ve galaksi girilip `Kaydet` düğmesine basılır; türü k-NN ile de tahmin edilir. Sayılar noktasız yazılır, ondalık için virgül kullanılır (50000, 12,5). Hatalı girişte uyarı penceresi açılır, program kapanmaz.
 - **Sonuç alanı ve durum satırı:** işlemlerin çıktısı ve gösterilen/geçerli/atlanan kayıt sayıları.
 
-Yeni kayıtlar `karadelikler.db` dosyasına yazılır; `Seçili kaydı sil` düğmesi yalnızca bu sonradan eklenen kayıtları siler, CSV'deki kayıtlara dokunmaz. Rapor `data/analiz_raporu.txt` konumuna kaydedilir. Bu iki dosya uygulama tarafından üretilir ve Git'e eklenmemelidir.
+Formdan eklenen yeni kayıtlar `karadelikler.db` dosyasına yazılır; CSV kayıtları veritabanına kopyalanmaz, kurallara artık uymayan eski bir kayıt açılışta atlanır. `Seçili kaydı sil` düğmesi yalnızca bu sonradan eklenen kayıtları siler, CSV'deki kayıtlara dokunmaz. Rapor `data/analiz_raporu.txt` konumuna kaydedilir. Bu iki dosya uygulama tarafından üretilir ve Git'e eklenmemelidir.
 
 ## Ekip ve görevler
 
@@ -87,6 +89,8 @@ Test, her kaydı sırayla eğitimden çıkararak yapılır.
 
 ## Belgeler
 
+- [Proje raporu (PDF)](docs/karadelik_analiz_sistemi_raporu.pdf)
+- [Sunum (PDF)](docs/karadelik_analiz_sistemi_sunum.pdf)
 - [Veri kaynakları ve değer notları](docs/VERI_KAYNAKLARI.md)
 - [Mimari açıklaması](docs/MIMARI.md)
 - [Mimari diyagramı (SVG)](docs/karadelik_mimarisi.svg)

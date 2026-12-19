@@ -1,7 +1,6 @@
 """CSV okuma, doğrulama, arama, sıralama ve istatistik işlemleri."""
 
 import csv
-import math
 import os
 
 from .karadelik import Karadelik, TURLER
@@ -36,6 +35,16 @@ def _satiri_karadelige_cevir(satir_no, satir, gorulen_isimler):
     return karadelik, None
 
 
+def _kodlama_bul(dosya_yolu):
+    """Dosya UTF-8 değilse Türkçe Excel'in kodlamasını (cp1254) seçer."""
+    with open(dosya_yolu, "rb") as dosya:
+        try:
+            dosya.read().decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return "cp1254"
+    return "utf-8-sig"
+
+
 def csv_oku(dosya_yolu=VARSAYILAN_CSV):
     """CSV'den geçerli karadelikleri ve satır hatalarını ayrı döndürür."""
     karadelikler = []
@@ -43,7 +52,8 @@ def csv_oku(dosya_yolu=VARSAYILAN_CSV):
     gorulen_isimler = set()
 
     try:
-        with open(dosya_yolu, "r", newline="", encoding="utf-8-sig") as dosya:
+        kodlama = _kodlama_bul(dosya_yolu)
+        with open(dosya_yolu, "r", newline="", encoding=kodlama) as dosya:
             ayirici = ";" if ";" in dosya.readline() else ","
             dosya.seek(0)
             okuyucu = csv.reader(dosya, delimiter=ayirici)
@@ -136,44 +146,14 @@ def ara(veriler, arama_metni):
     return sonuc
 
 
-def filtrele(veriler, tur=None, en_az_kutle=None, en_cok_kutle=None):
-    """Tür ve isteğe bağlı kütle sınırlarına göre filtre uygular."""
-    if tur is not None and tur not in TURLER:
+def filtrele(veriler, tur):
+    """Yalnızca seçilen türdeki karadelikleri döndürür."""
+    if tur not in TURLER:
         raise ValueError("Bilinmeyen karadelik türü.")
-    sinirlar = []
-    for deger, ad in (
-        (en_az_kutle, "En az kütle"),
-        (en_cok_kutle, "En çok kütle"),
-    ):
-        if deger is None:
-            sinirlar.append(None)
-            continue
-        try:
-            sayi = float(deger)
-        except (TypeError, ValueError):
-            raise ValueError(f"{ad} sayısal olmalıdır.")
-        if not math.isfinite(sayi) or sayi < 0:
-            raise ValueError(
-                f"{ad} negatif veya sonlu olmayan bir sayı olamaz."
-            )
-        sinirlar.append(sayi)
-    en_az_kutle, en_cok_kutle = sinirlar
-    if (
-        en_az_kutle is not None
-        and en_cok_kutle is not None
-        and en_az_kutle > en_cok_kutle
-    ):
-        raise ValueError("En az kütle, en çok kütleden büyük olamaz.")
-
     sonuc = []
     for item in veriler:
-        if tur is not None and item.tur_belirle() != tur:
-            continue
-        if en_az_kutle is not None and item.kutle_gunes < en_az_kutle:
-            continue
-        if en_cok_kutle is not None and item.kutle_gunes > en_cok_kutle:
-            continue
-        sonuc.append(item)
+        if item.tur_belirle() == tur:
+            sonuc.append(item)
     return sonuc
 
 

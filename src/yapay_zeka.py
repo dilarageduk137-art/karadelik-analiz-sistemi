@@ -59,7 +59,6 @@ def tahmin_et(ornek, egitim_verileri, k=3):
     for _, tur in secilenler:
         if tur in esit_turlar:
             return tur
-    return secilenler[0][1]
 
 
 def dogruluk_testi(veriler, k=3):

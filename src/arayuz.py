@@ -44,12 +44,12 @@ def _verileri_birlestir(csv_verileri, db_verileri):
     """CSV ve veritabanını ada göre birleştirip tekrarı önler."""
     birlesik = list(csv_verileri)
     isimler = set()
-    for item in birlesik:
-        isimler.add(item.isim.casefold())
-    for item in db_verileri:
-        if item.isim.casefold() not in isimler:
-            birlesik.append(item)
-            isimler.add(item.isim.casefold())
+    for kayit in birlesik:
+        isimler.add(kayit.isim.casefold())
+    for kayit in db_verileri:
+        if kayit.isim.casefold() not in isimler:
+            birlesik.append(kayit)
+            isimler.add(kayit.isim.casefold())
     return birlesik
 
 
@@ -264,9 +264,9 @@ class KaradelikPenceresi:
         """Tabloyu verilen kayıtlarla yeniler, durum satırını günceller."""
         self.gosterilen = list(kayitlar)
         self.tablo.delete(*self.tablo.get_children())
-        for sira, item in enumerate(self.gosterilen, start=1):
+        for sira, kayit in enumerate(self.gosterilen, start=1):
             self.tablo.insert(
-                "", "end", iid=str(sira), values=kayit_hucreleri(sira, item)
+                "", "end", iid=str(sira), values=kayit_hucreleri(sira, kayit)
             )
         self.durum.config(
             text=f"Gösterilen: {len(self.gosterilen)}  |  Geçerli kayıt: "
@@ -350,7 +350,7 @@ class KaradelikPenceresi:
         karadelik = self._secili_kayit()
         if karadelik is None:
             return
-        csv_isimleri = {item.isim.casefold() for item in csv_oku()[0]}
+        csv_isimleri = {kayit.isim.casefold() for kayit in csv_oku()[0]}
         csvde_var = karadelik.isim.casefold() in csv_isimleri
         if self.veritabani is None or csvde_var:
             messagebox.showinfo(

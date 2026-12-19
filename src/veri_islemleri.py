@@ -90,25 +90,25 @@ def csv_oku(dosya_yolu=VARSAYILAN_CSV):
 def tekrar_var_mi(veriler, karadelik):
     """Adı büyük/küçük harften bağımsız olarak listede var mı diye bakar."""
     aranacak_isim = karadelik.isim.casefold()
-    for item in veriler:
-        if item.isim.casefold() == aranacak_isim:
+    for kayit in veriler:
+        if kayit.isim.casefold() == aranacak_isim:
             return True
     return False
 
 
-def _alan_degeri(item, alan):
+def _alan_degeri(kayit, alan):
     """Sıralamada karşılaştırılacak değeri (ad, kütle, uzaklık...) verir."""
     if alan == "isim":
-        return item.isim.casefold()
+        return kayit.isim.casefold()
     if alan == "kutle_gunes":
-        return item.kutle_gunes
+        return kayit.kutle_gunes
     if alan == "uzaklik_isik_yili":
-        return item.uzaklik_isik_yili
+        return kayit.uzaklik_isik_yili
     if alan == "olay_ufku_km":
-        return item.olay_ufku_km
+        return kayit.olay_ufku_km
     if alan == "galaksi":
-        return item.galaksi.casefold()
-    return item.tur_belirle()
+        return kayit.galaksi.casefold()
+    return kayit.tur_belirle()
 
 
 def secim_sirala(veriler, alan="kutle_gunes", azalan=False):
@@ -138,11 +138,11 @@ def ara(veriler, arama_metni):
     if not arama_metni:
         return []
     sonuc = []
-    for item in veriler:
-        isimde_var = arama_metni in item.isim.casefold()
-        galakside_var = arama_metni in item.galaksi.casefold()
+    for kayit in veriler:
+        isimde_var = arama_metni in kayit.isim.casefold()
+        galakside_var = arama_metni in kayit.galaksi.casefold()
         if isimde_var or galakside_var:
-            sonuc.append(item)
+            sonuc.append(kayit)
     return sonuc
 
 
@@ -151,9 +151,9 @@ def filtrele(veriler, tur):
     if tur not in TURLER:
         raise ValueError("Bilinmeyen karadelik türü.")
     sonuc = []
-    for item in veriler:
-        if item.tur_belirle() == tur:
-            sonuc.append(item)
+    for kayit in veriler:
+        if kayit.tur_belirle() == tur:
+            sonuc.append(kayit)
     return sonuc
 
 
@@ -164,9 +164,9 @@ def istatistik_hesapla(veriler):
     for tur in TURLER:
         dagilim[tur] = 0
     toplam_kutle = 0.0
-    for item in veriler:
-        dagilim[item.tur_belirle()] += 1
-        toplam_kutle += item.kutle_gunes
+    for kayit in veriler:
+        dagilim[kayit.tur_belirle()] += 1
+        toplam_kutle += kayit.kutle_gunes
 
     if sayi == 0:
         return {
@@ -212,24 +212,24 @@ def _satiri_hizala(degerler, genislikler):
     return " | ".join(parcalar)
 
 
-def kayit_hucreleri(sira, item):
+def kayit_hucreleri(sira, kayit):
     """Bir kaydın tablo hücrelerini sıra numarasıyla birlikte metne çevirir."""
     return [
         str(sira),
-        item.isim,
-        sayi_yaz(item.kutle_gunes),
-        item.tur_belirle(),
-        sayi_yaz(item.uzaklik_isik_yili),
-        sayi_yaz(item.olay_ufku_km, 6),
-        item.galaksi,
+        kayit.isim,
+        sayi_yaz(kayit.kutle_gunes),
+        kayit.tur_belirle(),
+        sayi_yaz(kayit.uzaklik_isik_yili),
+        sayi_yaz(kayit.olay_ufku_km, 6),
+        kayit.galaksi,
     ]
 
 
 def tablo_olustur(veriler):
     """Karadelikleri okunabilir, sabit genişlikli metin tablosuna çevirir."""
     satirlar = []
-    for sira, item in enumerate(veriler, start=1):
-        satirlar.append(kayit_hucreleri(sira, item))
+    for sira, kayit in enumerate(veriler, start=1):
+        satirlar.append(kayit_hucreleri(sira, kayit))
 
     genislikler = []
     for indeks, baslik in enumerate(TABLO_BASLIKLARI):
